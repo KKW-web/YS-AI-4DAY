@@ -50,7 +50,7 @@ nav a.lnk{color:var(--sub);text-decoration:none;font-size:.85rem;font-weight:600
 nav a.lnk:hover{color:var(--txt);background:rgba(255,255,255,.06)}
 
 /* ---------- hero ---------- */
-.hero{position:relative;padding:130px 20px 70px;text-align:center;overflow:hidden}
+.hero{position:relative;padding:84px 20px 70px;text-align:center;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:-50% -20%;z-index:-1;
   background:
    radial-gradient(600px 400px at 20% 30%,rgba(56,189,248,.16),transparent 60%),
@@ -58,6 +58,8 @@ nav a.lnk:hover{color:var(--txt);background:rgba(255,255,255,.06)}
    radial-gradient(600px 500px at 55% 85%,rgba(244,114,182,.10),transparent 60%);
   animation:float 14s ease-in-out infinite alternate}
 @keyframes float{to{transform:translateY(-30px) scale(1.05)}}
+.school-note{font-size:.86rem;color:var(--sub);margin-bottom:16px}
+.school-note b{color:var(--txt);font-weight:800}
 .hero .chip{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;
   color:#c7d2fe;background:rgba(99,102,241,.14);border:1px solid rgba(99,102,241,.35);
   padding:7px 16px;border-radius:999px;margin-bottom:22px}
@@ -165,7 +167,9 @@ p.sec-desc{color:var(--sub);margin-top:10px;max-width:640px}
 .type-hero{border-radius:var(--r-lg);padding:34px 30px;border:1px solid var(--line);position:relative;overflow:hidden}
 .type-hero .emoji{font-size:2.2rem}
 .type-hero h3{font-size:clamp(1.4rem,3.4vw,1.9rem);font-weight:900;margin-top:10px;letter-spacing:-.02em}
-.type-hero p{margin-top:10px;color:var(--sub);max-width:640px;font-size:.95rem}
+.type-hero p{margin-top:10px;color:var(--sub);max-width:640px;font-size:.95rem;word-break:keep-all}
+@media(max-width:640px){.type-hero p br{display:none}}
+.hero p.sub,.sec-desc,.tl-body p,.pick .q,.school-note{word-break:keep-all}
 .th1{background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(56,189,248,.03) 60%)}
 .th2{background:linear-gradient(135deg,rgba(251,146,60,.14),rgba(251,146,60,.03) 60%)}
 .th3{background:linear-gradient(135deg,rgba(167,139,250,.15),rgba(167,139,250,.03) 60%)}
@@ -299,6 +303,7 @@ footer b{color:var(--sub)}
 </nav>
 
 <header class="hero">
+  <p class="school-note">🏫 본 자료는 <b>동국대학교사범대학부속영석고등학교</b> 학생들을 위한 학교자율과정 안내 페이지입니다.</p>
   <span class="chip"><span class="dot"></span><span id="dday">7/13(월) ~ 7/16(목)</span></span>
   <h1>나의 진로를 향한<br><span class="grad">AI·데이터 디지털 탐구</span> 4일</h1>
   <p class="sub">2026학년도 1학기 학교자율과정 (수업량 유연화 주간) — 5가지 활동 유형 중 하나를 골라, 4일 동안 나만의 탐구 프로젝트를 완성해 보세요.</p>
@@ -484,7 +489,7 @@ footer b{color:var(--sub)}
   <div class="type-hero th1">
     <div class="emoji">📊</div>
     <h3><span style="color:var(--t1)">유형 1</span> 데이터 분석·시각화형</h3>
-    <p>공공데이터·설문·통계 자료를 수집해 경향성, 관계, 분포를 분석하고 그 의미를 해석하는 활동</p>
+    <p>공공데이터·설문·통계 자료를 수집해 경향성, 관계, 분포를 분석하고<br>그 의미를 해석하는 활동</p>
   </div>
 
   <div class="blk">
@@ -659,7 +664,7 @@ footer b{color:var(--sub)}
   <div class="type-hero th2">
     <div class="emoji">💡</div>
     <h3><span style="color:var(--t2)">유형 2</span> 앱·웹·서비스 제작형</h3>
-    <p>학교·지역사회·진로 분야의 문제를 해결하는 앱·웹·서비스를 기획하고 시제품(프로토타입)을 만드는 활동</p>
+    <p>학교·지역사회·진로 분야의 문제를 해결하는 앱·웹·서비스를 기획하고<br>시제품(프로토타입)을 만드는 활동</p>
   </div>
 
   <div class="blk">
@@ -848,7 +853,7 @@ footer b{color:var(--sub)}
   <div class="type-hero th3">
     <div class="emoji">⚡</div>
     <h3><span style="color:var(--t3)">유형 3</span> 바이브 코딩형</h3>
-    <p>자연어(한국어)로 원하는 것을 설명하면 AI가 코드를 만들어 주는 도구로, 실제 작동하는 웹·앱 프로토타입을 만들고 고쳐 나가는 활동</p>
+    <p>자연어(한국어)로 원하는 것을 설명하면 AI가 코드를 만들어 주는 도구로,<br>실제 작동하는 웹·앱 프로토타입을 만들고 고쳐 나가는 활동</p>
   </div>
 
   <div class="blk">
@@ -1035,7 +1040,7 @@ footer b{color:var(--sub)}
   <div class="type-hero th4">
     <div class="emoji">🤖</div>
     <h3><span style="color:var(--t4)">유형 4</span> AI 모델·챗봇 제작형</h3>
-    <p>이미지·소리·자세를 인식하는 AI 모델을 직접 학습시키거나, 특정 목적의 챗봇을 설계하고 성능을 테스트하는 활동</p>
+    <p>이미지·소리·자세를 인식하는 AI 모델을 직접 학습시키거나,<br>특정 목적의 챗봇을 설계하고 성능을 테스트하는 활동</p>
   </div>
 
   <div class="blk">
@@ -1229,7 +1234,7 @@ footer b{color:var(--sub)}
   <div class="type-hero th5">
     <div class="emoji">📰</div>
     <h3><span style="color:var(--t5)">유형 5</span> AI 리서치·디지털 콘텐츠형</h3>
-    <p>도서·논문·기사·보고서를 바탕으로 쟁점과 근거를 정리하고, 탐구 결과를 카드뉴스·영상·웹 포트폴리오로 만들어 공유하는 활동</p>
+    <p>도서·논문·기사·보고서를 바탕으로 쟁점과 근거를 정리하고,<br>탐구 결과를 카드뉴스·영상·웹 포트폴리오로 만들어 공유하는 활동</p>
   </div>
 
   <div class="blk">
@@ -1457,7 +1462,7 @@ footer b{color:var(--sub)}
 </div><!-- /wrap -->
 
 <footer>
-  <b>2026학년도 1학기 학교자율과정 (수업량 유연화 주간)</b><br>
+  <b>동국대학교사범대학부속영석고등학교 · 2026학년도 1학기 학교자율과정 (수업량 유연화 주간)</b><br>
   진로 연계 AI·데이터 기반 디지털 탐구 프로젝트 · 3학년 · 7.13(월)~7.16(목) 09:10~17:00<br>
   <span style="opacity:.7">궁금한 점은 담당 선생님께 문의하세요 💌</span>
 </footer>
