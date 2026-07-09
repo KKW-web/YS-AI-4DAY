@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 학교자율과정 | 진로 연계 AI·데이터 디지털 탐구 프로젝트</title>
+<meta name="description" content="2026학년도 1학기 학교자율과정(수업량 유연화 주간) 학생 안내 — 5가지 활동 유형별 4일 탐구 가이드, 도구, 예시, 체크리스트">
+<meta property="og:title" content="2026 학교자율과정 학생 안내 🚀">
+<meta property="og:description" content="내 진로와 연결하는 AI·데이터 디지털 탐구 4일 — 유형 찾기부터 제출 전 점검까지 한 페이지로!">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#0b0d14; --bg2:#11141f; --card:#161a28; --card2:#1c2133;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --txt:#eef1f8; --sub:#9aa3b8; --dim:#6b7387;
+  --t1:#38bdf8; --t2:#fb923c; --t3:#a78bfa; --t4:#34d399; --t5:#f472b6;
+  --accent:#6366f1;
+  --r-lg:24px; --r-md:16px; --r-sm:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+section,#report{scroll-margin-top:74px}
+#typeTabs{scroll-margin-top:64px}
+button:focus-visible,a:focus-visible,.check:focus-visible,details.acc summary:focus-visible{
+  outline:2px solid #818cf8;outline-offset:2px;border-radius:6px}
+body{
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif;
+  background:var(--bg); color:var(--txt); line-height:1.65;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+::selection{background:rgba(99,102,241,.4)}
+
+/* ---------- scroll progress ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;
+  background:linear-gradient(90deg,var(--t1),var(--t3),var(--t5));transition:width .1s}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:90;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:rgba(11,13,20,.72);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:8px;
+  padding:12px 20px;overflow-x:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.nav-logo{font-weight:800;font-size:.95rem;white-space:nowrap;margin-right:8px;
+  background:linear-gradient(90deg,var(--t1),var(--t3));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a.lnk{color:var(--sub);text-decoration:none;font-size:.85rem;font-weight:600;
+  padding:6px 12px;border-radius:999px;white-space:nowrap;transition:.2s}
+nav a.lnk:hover{color:var(--txt);background:rgba(255,255,255,.06)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:130px 20px 70px;text-align:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-50% -20%;z-index:-1;
+  background:
+   radial-gradient(600px 400px at 20% 30%,rgba(56,189,248,.16),transparent 60%),
+   radial-gradient(700px 500px at 80% 20%,rgba(167,139,250,.18),transparent 60%),
+   radial-gradient(600px 500px at 55% 85%,rgba(244,114,182,.10),transparent 60%);
+  animation:float 14s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-30px) scale(1.05)}}
+.hero .chip{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;
+  color:#c7d2fe;background:rgba(99,102,241,.14);border:1px solid rgba(99,102,241,.35);
+  padding:7px 16px;border-radius:999px;margin-bottom:22px}
+.hero .chip .dot{width:7px;height:7px;border-radius:50%;background:#818cf8;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.hero h1{font-size:clamp(1.9rem,5.4vw,3.4rem);font-weight:900;letter-spacing:-.03em;line-height:1.25}
+.hero h1 .grad{background:linear-gradient(90deg,#38bdf8 0%,#a78bfa 50%,#f472b6 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{margin:18px auto 0;max-width:620px;color:var(--sub);font-size:clamp(.95rem,2.4vw,1.1rem)}
+.hero-info{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:34px}
+.hero-info .pill{display:flex;flex-direction:column;gap:2px;min-width:130px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 18px;text-align:left}
+.hero-info .pill b{font-size:.72rem;color:var(--dim);font-weight:700;letter-spacing:.06em}
+.hero-info .pill span{font-size:.92rem;font-weight:700}
+.hero-cta{margin-top:36px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:999px;
+  font-weight:800;font-size:.95rem;text-decoration:none;transition:.25s;border:none;cursor:pointer}
+.btn-main{background:linear-gradient(90deg,#6366f1,#8b5cf6);color:#fff;
+  box-shadow:0 8px 28px rgba(99,102,241,.35)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(99,102,241,.5)}
+.btn-ghost{background:rgba(255,255,255,.05);color:var(--txt);border:1px solid var(--line2)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.sec-tag{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.1em;
+  color:#a5b4fc;background:rgba(99,102,241,.12);padding:5px 14px;border-radius:999px;margin-bottom:14px}
+h2.sec-title{font-size:clamp(1.5rem,3.6vw,2.1rem);font-weight:900;letter-spacing:-.02em;line-height:1.3}
+p.sec-desc{color:var(--sub);margin-top:10px;max-width:640px}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px}
+.grid{display:grid;gap:14px}
+@media(min-width:720px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- quiz / type picker ---------- */
+.pick-grid{display:grid;gap:12px;margin-top:30px}
+@media(min-width:720px){.pick-grid{grid-template-columns:1fr 1fr}}
+.pick{position:relative;display:block;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-md);padding:20px 22px;cursor:pointer;transition:.22s;text-align:left;color:var(--txt);width:100%;font-family:inherit}
+.pick:hover{transform:translateY(-3px);border-color:var(--line2);background:var(--card2)}
+.pick .q{font-size:1rem;font-weight:800;line-height:1.45}
+.pick .a{margin-top:8px;font-size:.85rem;color:var(--sub);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pick .arrow{position:absolute;top:20px;right:18px;color:var(--dim);transition:.2s}
+.pick:hover .arrow{transform:translateX(4px);color:var(--txt)}
+.tbadge{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:800;
+  padding:4px 10px;border-radius:999px}
+.tb1{color:var(--t1);background:rgba(56,189,248,.12)}
+.tb2{color:var(--t2);background:rgba(251,146,60,.12)}
+.tb3{color:var(--t3);background:rgba(167,139,250,.12)}
+.tb4{color:var(--t4);background:rgba(52,211,153,.12)}
+.tb5{color:var(--t5);background:rgba(244,114,182,.12)}
+.note{margin-top:22px;font-size:.88rem;color:var(--sub);background:rgba(99,102,241,.08);
+  border:1px solid rgba(99,102,241,.22);border-radius:var(--r-md);padding:14px 18px}
+.note b{color:#c7d2fe}
+
+/* ---------- timeline ---------- */
+.timeline{margin-top:34px;display:grid;gap:0}
+.tl-item{display:grid;grid-template-columns:64px 1fr;gap:18px;position:relative;padding-bottom:26px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:31px;top:44px;bottom:0;width:2px;
+  background:linear-gradient(var(--line2),transparent)}
+.tl-item:last-child::before{display:none}
+.tl-day{width:64px;height:64px;border-radius:20px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;font-weight:900;flex-shrink:0;
+  background:var(--card2);border:1px solid var(--line2)}
+.tl-day small{font-size:.66rem;font-weight:700;color:var(--dim)}
+.tl-day span{font-size:1.05rem;line-height:1.1}
+.tl-body{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 22px}
+.tl-body h4{font-size:1rem;font-weight:800}
+.tl-body p{font-size:.88rem;color:var(--sub);margin-top:6px}
+.tl-body .must{display:inline-block;margin-top:10px;font-size:.8rem;font-weight:700;color:#fbbf24;
+  background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.25);padding:5px 12px;border-radius:999px}
+
+/* ---------- rules ---------- */
+.rule-emoji{font-size:1.6rem}
+.rule h4{font-size:1.02rem;font-weight:800;margin:10px 0 8px}
+.rule ul{list-style:none;display:grid;gap:8px}
+.rule li{font-size:.88rem;color:var(--sub);padding-left:20px;position:relative}
+.rule li::before{content:"·";position:absolute;left:6px;color:var(--accent);font-weight:900}
+.rule li b{color:var(--txt)}
+
+/* ---------- tabs ---------- */
+.tabs{position:sticky;top:57px;z-index:80;background:rgba(11,13,20,.85);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  padding:12px 0;border-bottom:1px solid var(--line);margin-top:26px}
+.tabs-in{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 2px}
+.tabs-in::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;
+  background:var(--card);border:1px solid var(--line);color:var(--sub);
+  font-weight:800;font-size:.88rem;cursor:pointer;transition:.2s;font-family:inherit}
+.tab:hover{color:var(--txt);border-color:var(--line2)}
+.tab .num{font-size:.72rem;opacity:.7}
+.tab.on1{color:#082f49;background:var(--t1);border-color:var(--t1)}
+.tab.on2{color:#431407;background:var(--t2);border-color:var(--t2)}
+.tab.on3{color:#2e1065;background:var(--t3);border-color:var(--t3)}
+.tab.on4{color:#022c22;background:var(--t4);border-color:var(--t4)}
+.tab.on5{color:#500724;background:var(--t5);border-color:var(--t5)}
+
+/* ---------- type panel ---------- */
+.panel{display:none;padding-top:40px}
+.panel.show{display:block;animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.type-hero{border-radius:var(--r-lg);padding:34px 30px;border:1px solid var(--line);position:relative;overflow:hidden}
+.type-hero .emoji{font-size:2.2rem}
+.type-hero h3{font-size:clamp(1.4rem,3.4vw,1.9rem);font-weight:900;margin-top:10px;letter-spacing:-.02em}
+.type-hero p{margin-top:10px;color:var(--sub);max-width:640px;font-size:.95rem}
+.th1{background:linear-gradient(135deg,rgba(56,189,248,.14),rgba(56,189,248,.03) 60%)}
+.th2{background:linear-gradient(135deg,rgba(251,146,60,.14),rgba(251,146,60,.03) 60%)}
+.th3{background:linear-gradient(135deg,rgba(167,139,250,.15),rgba(167,139,250,.03) 60%)}
+.th4{background:linear-gradient(135deg,rgba(52,211,153,.14),rgba(52,211,153,.03) 60%)}
+.th5{background:linear-gradient(135deg,rgba(244,114,182,.14),rgba(244,114,182,.03) 60%)}
+
+.blk{margin-top:26px}
+.blk-title{display:flex;align-items:center;gap:10px;font-size:1.06rem;font-weight:900;margin-bottom:14px}
+.blk-title .bar{width:4px;height:18px;border-radius:2px}
+.b1 .bar{background:var(--t1)} .b2 .bar{background:var(--t2)} .b3 .bar{background:var(--t3)}
+.b4 .bar{background:var(--t4)} .b5 .bar{background:var(--t5)}
+.blk-title .tip{font-size:.78rem;color:var(--dim);font-weight:600}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-md);background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:520px}
+th{font-size:.76rem;font-weight:800;color:var(--dim);letter-spacing:.05em;text-align:left;
+  padding:12px 16px;border-bottom:1px solid var(--line2);background:rgba(255,255,255,.02);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);color:var(--sub);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td b,td strong{color:var(--txt)}
+td .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;color:#93c5fd}
+
+/* ---------- misc content ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .c{font-size:.83rem;font-weight:700;color:var(--sub);background:var(--card);
+  border:1px solid var(--line);padding:8px 14px;border-radius:999px}
+.callout{border-radius:var(--r-md);padding:16px 20px;font-size:.88rem;border:1px solid;margin-top:14px}
+.co-warn{color:#fcd34d;background:rgba(251,191,36,.07);border-color:rgba(251,191,36,.25)}
+.co-info{color:#93c5fd;background:rgba(56,189,248,.07);border-color:rgba(56,189,248,.25)}
+.co-danger{color:#fca5a5;background:rgba(248,113,113,.07);border-color:rgba(248,113,113,.25)}
+.callout b{font-weight:800}
+.steps{display:grid;gap:10px;counter-reset:s}
+.steps .st{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-md);padding:16px 18px}
+.steps .st::before{counter-increment:s;content:counter(s);flex-shrink:0;width:28px;height:28px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;font-weight:900;background:rgba(99,102,241,.16);color:#a5b4fc}
+.steps .st div{font-size:.89rem;color:var(--sub)}
+.steps .st div b{color:var(--txt)}
+.quote{background:var(--card2);border:1px dashed var(--line2);border-radius:var(--r-md);
+  padding:18px 22px;font-size:.9rem;color:var(--sub);margin-top:14px}
+.quote b{color:var(--txt)}
+
+/* ---------- accordion ---------- */
+details.acc{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);
+  margin-bottom:10px;overflow:hidden}
+details.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;
+  padding:16px 20px;font-weight:800;font-size:.94rem;transition:.2s}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary:hover{background:rgba(255,255,255,.03)}
+details.acc summary .d-chip{flex-shrink:0;font-size:.74rem;font-weight:900;padding:5px 11px;border-radius:8px}
+.dc1{background:rgba(56,189,248,.14);color:var(--t1)}
+.dc2{background:rgba(251,146,60,.14);color:var(--t2)}
+.dc3{background:rgba(167,139,250,.14);color:var(--t3)}
+.dc4{background:rgba(52,211,153,.14);color:var(--t4)}
+.dc5{background:rgba(244,114,182,.14);color:var(--t5)}
+details.acc summary .goal{color:var(--dim);font-size:.8rem;font-weight:700;margin-left:auto;text-align:right}
+details.acc summary .chev{color:var(--dim);transition:.25s;flex-shrink:0}
+details.acc[open] summary .chev{transform:rotate(180deg)}
+details.acc .acc-body{padding:4px 20px 20px;border-top:1px solid var(--line)}
+details.acc .acc-body ol{margin:14px 0 0 4px;list-style:none;display:grid;gap:9px}
+details.acc .acc-body ol li{font-size:.88rem;color:var(--sub);padding-left:24px;position:relative}
+details.acc .acc-body ol li::before{content:"✓";position:absolute;left:2px;font-weight:900;color:var(--accent);font-size:.8rem}
+details.acc .acc-body ol li b{color:var(--txt)}
+.record{margin-top:14px;font-size:.82rem;color:#fbbf24;background:rgba(251,191,36,.07);
+  border:1px solid rgba(251,191,36,.2);border-radius:var(--r-sm);padding:10px 14px}
+.record b{font-weight:800}
+
+/* ---------- checklist ---------- */
+.checklist{display:grid;gap:10px;margin-top:6px}
+.check{display:flex;align-items:flex-start;gap:12px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-md);padding:14px 18px;cursor:pointer;transition:.2s;user-select:none}
+.check:hover{border-color:var(--line2)}
+.check .box{flex-shrink:0;width:22px;height:22px;border-radius:7px;border:2px solid var(--dim);
+  display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:900;color:transparent;transition:.2s;margin-top:1px}
+.check span{font-size:.9rem;color:var(--sub);font-weight:600}
+.check.done .box{background:linear-gradient(135deg,#6366f1,#8b5cf6);border-color:transparent;color:#fff}
+.check.done span{color:var(--dim);text-decoration:line-through}
+.check-progress{font-size:.85rem;font-weight:800;color:var(--sub);margin-bottom:12px}
+.check-progress b{color:#a5b4fc}
+
+/* ---------- report ---------- */
+.report-grid{display:grid;gap:12px;margin-top:30px}
+@media(min-width:760px){.report-grid{grid-template-columns:1fr 1fr}}
+.rep{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:20px 22px}
+.rep h4{font-size:.96rem;font-weight:800;display:flex;gap:8px;align-items:center}
+.rep p{font-size:.86rem;color:var(--sub);margin-top:7px}
+.rep .src{display:inline-block;margin-top:10px;font-size:.76rem;font-weight:700;color:var(--dim);
+  background:rgba(255,255,255,.04);padding:4px 10px;border-radius:999px}
+.star{color:#fbbf24;font-weight:900}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:44px 20px 60px;text-align:center;color:var(--dim);font-size:.84rem}
+footer b{color:var(--sub)}
+.top-btn{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;
+  background:var(--card2);border:1px solid var(--line2);color:var(--txt);font-size:1.1rem;
+  cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:85}
+.top-btn.show{opacity:1;pointer-events:auto}
+.top-btn:hover{background:var(--accent)}
+
+/* ---------- print ---------- */
+@media print{
+  nav,#progress,.top-btn,.hero-cta,.tabs{display:none!important}
+  body{background:#fff;color:#111}
+  .hero{padding-top:30px}
+  .hero::before{display:none}
+  .panel{display:block!important;page-break-before:always}
+  details.acc{display:block}
+  details.acc .acc-body{display:block!important}
+  .card,.tl-body,.tbl-wrap,.pick,.steps .st,.rep,details.acc,.quote,.callout,.check,.type-hero,.chips .c,.hero-info .pill{
+    background:#fff!important;border-color:#ccc!important;color:#111!important}
+  .hero h1,.hero .chip,h2.sec-title,.blk-title,.tl-body h4,.rep h4,.rule h4,.type-hero h3,
+  td,th,p,li,span,div,small,b,strong{color:#111!important;-webkit-text-fill-color:#111}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <div class="nav-in">
+    <span class="nav-logo">🚀 학교자율과정</span>
+    <a class="lnk" href="#overview">한눈에</a>
+    <a class="lnk" href="#pick">유형 찾기</a>
+    <a class="lnk" href="#flow">4일 흐름</a>
+    <a class="lnk" href="#rules">공통 규칙</a>
+    <a class="lnk" href="#types">유형별 가이드</a>
+    <a class="lnk" href="#report">보고서</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <span class="chip"><span class="dot"></span><span id="dday">7/13(월) ~ 7/16(목)</span></span>
+  <h1>나의 진로를 향한<br><span class="grad">AI·데이터 디지털 탐구</span> 4일</h1>
+  <p class="sub">2026학년도 1학기 학교자율과정 (수업량 유연화 주간) — 5가지 활동 유형 중 하나를 골라, 4일 동안 나만의 탐구 프로젝트를 완성해 보세요.</p>
+  <div class="hero-info">
+    <div class="pill"><b>대상</b><span>3학년 전체</span></div>
+    <div class="pill"><b>기간</b><span>7.13(월)~7.16(목)<br>09:10~17:00</span></div>
+    <div class="pill"><b>장소</b><span>각 교실·특별실</span></div>
+    <div class="pill"><b>방법</b><span>개인 or 모둠(4명 이내)</span></div>
+    <div class="pill"><b>제출물</b><span>계획서·산출물·보고서</span></div>
+  </div>
+  <div class="hero-cta">
+    <a class="btn btn-main" href="#pick">✨ 내 유형 찾으러 가기</a>
+    <a class="btn btn-ghost" href="#types">유형별 가이드 바로가기</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ============ overview ============ -->
+<section id="overview">
+  <span class="sec-tag">OVERVIEW</span>
+  <h2 class="sec-title">이 주간, 뭘 하는 거예요? 🤔</h2>
+  <p class="sec-desc">4일 동안 <b style="color:var(--txt)">무엇을, 어떤 순서로, 어떤 도구로</b> 해야 하는지 이 사이트가 전부 안내합니다. 자신이 선택한 유형의 가이드를 찾아 그대로 따라 하면 됩니다.</p>
+  <div class="grid g3" style="margin-top:30px">
+    <div class="card">
+      <div style="font-size:1.6rem">🧭</div>
+      <h4 style="margin:10px 0 8px;font-weight:800">유형 1개 선택</h4>
+      <p style="font-size:.88rem;color:var(--sub)">5개 활동 유형 중 하나를 고릅니다. 필요하면 융합도 OK! <br>ex. 데이터 분석 + 카드뉴스 제작</p>
+    </div>
+    <div class="card">
+      <div style="font-size:1.6rem">🎯</div>
+      <h4 style="margin:10px 0 8px;font-weight:800">주제는 반드시 진로 연계</h4>
+      <p style="font-size:.88rem;color:var(--sub)">어느 유형이든 주제는 <b style="color:var(--txt)">자신의 진로·관심 분야·지원 희망 학과</b>와 연결해야 합니다.</p>
+    </div>
+    <div class="card">
+      <div style="font-size:1.6rem">📦</div>
+      <h4 style="margin:10px 0 8px;font-weight:800">제출물 3종</h4>
+      <p style="font-size:.88rem;color:var(--sub)">① 활동 계획서(첫날) ② 산출물 ③ 개인 활동 보고서(마지막 날)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ type picker ============ -->
+<section id="pick">
+  <span class="sec-tag">TYPE CHECK</span>
+  <h2 class="sec-title">가장 "나다운" 문장을 골라봐 👇</h2>
+  <p class="sec-desc">문장을 클릭하면 나에게 맞는 유형의 가이드로 바로 이동합니다.</p>
+  <div class="pick-grid">
+    <button class="pick" onclick="goType(1)">
+      <div class="q">📊 숫자·통계·그래프로 현상을 설명하는 게 좋다</div>
+      <div class="a"><span class="tbadge tb1">① 데이터 분석·시각화형</span> → 분석 보고서 · 그래프 · 대시보드</div>
+      <span class="arrow">→</span>
+    </button>
+    <button class="pick" onclick="goType(2)">
+      <div class="q">💡 불편한 점을 찾아 서비스로 해결하고 싶다</div>
+      <div class="a"><span class="tbadge tb2">② 앱·웹·서비스 제작형</span> → 앱 기획서 · 화면 시제품</div>
+      <span class="arrow">→</span>
+    </button>
+    <button class="pick" onclick="goType(3)">
+      <div class="q">⚡ 실제로 작동하는 웹·앱을 AI와 함께 만들고 싶다</div>
+      <div class="a"><span class="tbadge tb3">③ 바이브 코딩형</span> → 웹·앱 프로토타입 · 프롬프트 기록</div>
+      <span class="arrow">→</span>
+    </button>
+    <button class="pick" onclick="goType(4)">
+      <div class="q">🤖 AI가 무언가를 인식하거나 대답하게 만들고 싶다</div>
+      <div class="a"><span class="tbadge tb4">④ AI 모델·챗봇 제작형</span> → 인식 모델·챗봇 · 테스트 결과</div>
+      <span class="arrow">→</span>
+    </button>
+    <button class="pick" onclick="goType(5)" style="grid-column:1/-1">
+      <div class="q">📰 자료를 읽고 쟁점을 정리해 콘텐츠로 표현하고 싶다</div>
+      <div class="a"><span class="tbadge tb5">⑤ AI 리서치·디지털 콘텐츠형</span> → 카드뉴스 · 영상 · 웹 포트폴리오</div>
+      <span class="arrow">→</span>
+    </button>
+  </div>
+  <div class="note">💡 <b>주제는 반드시 나의 진로·관심 분야·지원 희망 학과와 연결!</b> 유형은 하나를 선택하되, 필요하면 융합할 수 있어요. (ex. 데이터 분석 + 카드뉴스 제작)</div>
+</section>
+
+<!-- ============ 4-day flow ============ -->
+<section id="flow">
+  <span class="sec-tag">SCHEDULE</span>
+  <h2 class="sec-title">4일 공통 흐름 🗓️</h2>
+  <p class="sec-desc">어떤 유형을 골라도 큰 흐름은 같아요. "이날 끝나기 전 반드시 할 것"을 놓치지 마세요.</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-day"><small>MON</small><span>7/13</span></div>
+      <div class="tl-body">
+        <h4>주제 확정 · 활동 계획서 작성</h4>
+        <p>내 진로와 연결되는 주제를 정하고 계획서를 씁니다.</p>
+        <span class="must">✅ 활동 계획서 제출 + 자료·데이터 출처 후보 확보</span>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-day"><small>TUE</small><span>7/14</span></div>
+      <div class="tl-body">
+        <h4>자료 수집 · 설계</h4>
+        <p>본격적으로 재료를 모으고 만들 것을 설계합니다.</p>
+        <span class="must">✅ 수집한 자료의 출처 목록 정리</span>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-day"><small>WED</small><span>7/15</span></div>
+      <div class="tl-body">
+        <h4>분석 · 제작</h4>
+        <p>가장 몰입하는 하루! 결과물을 만들어 냅니다.</p>
+        <span class="must">✅ 중간 결과물 저장 + 교사 피드백 1회 받기</span>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-day"><small>THU</small><span>7/16</span></div>
+      <div class="tl-body">
+        <h4>완성 · 공유 · 성찰</h4>
+        <p>완성하고, 발표로 공유하고, 돌아봅니다.</p>
+        <span class="must">✅ 산출물 제출 + 개인 활동 보고서 제출</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ common rules ============ -->
+<section id="rules">
+  <span class="sec-tag">GROUND RULES</span>
+  <h2 class="sec-title">모든 유형 공통 규칙 📌</h2>
+  <div class="grid g2" style="margin-top:30px">
+    <div class="card rule">
+      <div class="rule-emoji">🤖</div>
+      <h4>AI 활용 3원칙</h4>
+      <ul>
+        <li><b>검증한다</b> — AI의 답은 초안일 뿐. 출처를 확인하고 사실 여부를 다른 자료와 대조한다.</li>
+        <li><b>재구성한다</b> — AI가 쓴 문장을 그대로 제출하지 않는다. 내 언어로 다시 쓰고 내 해석을 붙인다.</li>
+        <li><b>기록한다</b> — 어떤 AI를, 어떤 프롬프트로, 어디에 썼는지 보고서에 적는다. <b>AI 활용 기록은 감점이 아니라 탐구 과정의 증거!</b></li>
+      </ul>
+    </div>
+    <div class="card rule">
+      <div class="rule-emoji">🔒</div>
+      <h4>개인정보·저작권 3금지</h4>
+      <ul>
+        <li>이름·연락처·생년월일·성적·상담 내용 등 <b>개인정보·민감정보를 AI 서비스나 앱 제작 도구에 입력 금지</b></li>
+        <li>학교 내부자료, 비공개 자료, 타인의 저작물 <b>무단 업로드 금지</b></li>
+        <li>공개 배포하는 앱·웹에는 실제 데이터 대신 <b>가상 데이터 또는 익명화한 데이터</b> 사용</li>
+      </ul>
+    </div>
+    <div class="card rule">
+      <div class="rule-emoji">📝</div>
+      <h4>매일 15분, 활동 일지 쓰기</h4>
+      <ul>
+        <li><b>오늘 한 일</b> — 어떤 자료, 어떤 도구, 어떤 결과 (구체적으로)</li>
+        <li><b>막혔던 것과 해결한 방법</b> — 해결 못 했으면 시도한 것</li>
+        <li><b>오늘 얻은 결과물</b> — 파일명, 링크, 캡처</li>
+        <li><b>내일 할 일 첫 번째 한 가지</b></li>
+      </ul>
+      <p style="font-size:.84rem;color:#a5b4fc;margin-top:12px">✨ 이 기록이 모이면 보고서가 저절로 완성됩니다.</p>
+    </div>
+    <div class="card rule">
+      <div class="rule-emoji">💻</div>
+      <h4>스마트폰·노트북 사용</h4>
+      <ul>
+        <li>자료 조사, 데이터 확인, AI 도구 접속, 앱 실행 확인, 활동 기록 등 <b>탐구에 필요한 범위에서만</b> 사용</li>
+        <li>계정이 필요한 도구는 <b>가급적 전날 집에서 미리 가입</b>해 오기</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ types ============ -->
+<section id="types" style="padding-bottom:20px">
+  <span class="sec-tag">DEEP DIVE</span>
+  <h2 class="sec-title">유형별 상세 가이드 🧑‍🚀</h2>
+  <p class="sec-desc">탭을 눌러 내 유형의 4일 가이드를 확인하세요. 그대로 따라 하면 됩니다.</p>
+</section>
+
+<div class="tabs" id="typeTabs">
+  <div class="tabs-in" role="tablist" aria-label="활동 유형 선택">
+    <button class="tab" role="tab" data-t="1" onclick="setType(1)" aria-controls="panel1"><span>📊</span><span class="num">①</span> 데이터 분석·시각화</button>
+    <button class="tab" role="tab" data-t="2" onclick="setType(2)" aria-controls="panel2"><span>💡</span><span class="num">②</span> 앱·웹·서비스 제작</button>
+    <button class="tab" role="tab" data-t="3" onclick="setType(3)" aria-controls="panel3"><span>⚡</span><span class="num">③</span> 바이브 코딩</button>
+    <button class="tab" role="tab" data-t="4" onclick="setType(4)" aria-controls="panel4"><span>🤖</span><span class="num">④</span> AI 모델·챗봇</button>
+    <button class="tab" role="tab" data-t="5" onclick="setType(5)" aria-controls="panel5"><span>📰</span><span class="num">⑤</span> AI 리서치·콘텐츠</button>
+  </div>
+</div>
+
+<!-- ================= TYPE 1 ================= -->
+<div class="panel" id="panel1">
+  <div class="type-hero th1">
+    <div class="emoji">📊</div>
+    <h3><span style="color:var(--t1)">유형 1</span> 데이터 분석·시각화형</h3>
+    <p>공공데이터·설문·통계 자료를 수집해 경향성, 관계, 분포를 분석하고 그 의미를 해석하는 활동</p>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b1"><span class="bar"></span>이런 사람에게 추천 🙋</div>
+    <div class="chips">
+      <span class="c">수치와 그래프로 현상을 설명하는 것이 좋다</span>
+      <span class="c">사회·과학 현상의 '진짜 원인'이 궁금하다</span>
+      <span class="c">통계·경제·사회과학·자연과학·보건의료 등 데이터를 다루는 진로 희망</span>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b1"><span class="bar"></span>최종 산출물 🎁</div>
+    <div class="grid g2">
+      <div class="card"><b style="color:var(--t1);font-size:.8rem;font-weight:800">필수</b>
+        <p style="font-size:.9rem;color:var(--sub);margin-top:8px">데이터 분석 보고서 <b style="color:var(--txt)">(그래프 3개 이상 + 각 그래프에 대한 해석)</b>, 데이터 출처 목록</p></div>
+      <div class="card"><b style="color:var(--dim);font-size:.8rem;font-weight:800">선택</b>
+        <p style="font-size:.9rem;color:var(--sub);margin-top:8px">대시보드(Looker Studio·Flourish), 후속 탐구 제안서</p></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b1"><span class="bar"></span>사전 준비 <span class="tip">첫날 아침까지!</span></div>
+    <div class="steps">
+      <div class="st"><div><b>구글 계정 준비</b> — Sheets, Colab, Looker Studio에 필요</div></div>
+      <div class="st"><div><b>노트북 지참 권장</b> — 스마트폰만으로는 데이터 정리가 어려움</div></div>
+      <div class="st"><div><b>Orange를 쓰려면 미리 설치</b> — orangedatamining.com에서 무료 다운로드 (설치형)</div></div>
+      <div class="st"><div><b>관심 주제의 데이터가 실제로 있는지</b> 아래 '데이터 구하는 곳'에서 미리 검색해 보기</div></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b1"><span class="bar"></span>사용 도구 🧰</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>도구</th><th>접속</th><th>무엇에 쓰나</th><th>사용 팁</th></tr>
+      <tr><td><b>Google Sheets</b></td><td class="mono">sheets.google.com</td><td>데이터 정리, 기본 그래프, 피벗 테이블</td><td>가장 만만한 출발점. 차트 만들기가 쉬움</td></tr>
+      <tr><td><b>Orange</b></td><td>설치형 프로그램</td><td>산점도, 박스플롯, 분류, 군집 등 코딩 없는 분석</td><td>위젯을 선으로 연결하는 방식. File→Data Table→시각화 순서로 연결</td></tr>
+      <tr><td><b>Colab</b></td><td class="mono">colab.research.google.com</td><td>파이썬 코드 분석 (심화)</td><td>코드는 AI에게 요청해서 받고, 실행·수정하며 이해하기</td></tr>
+      <tr><td><b>Looker Studio</b></td><td class="mono">lookerstudio.google.com</td><td>온라인 대시보드 제작</td><td>Sheets 데이터를 연결하면 자동 갱신되는 대시보드 완성</td></tr>
+      <tr><td><b>Flourish</b></td><td class="mono">flourish.studio</td><td>고급 시각화 (레이스 차트 등)</td><td>템플릿에 데이터만 갈아 끼우는 방식, 무료 계정 필요</td></tr>
+    </table></div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b1"><span class="bar"></span>데이터 구하는 곳 🔍</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>사이트</th><th>주소</th><th>특징</th></tr>
+      <tr><td><b>공공데이터포털</b></td><td class="mono">data.go.kr</td><td>정부·지자체 데이터 총집합. CSV 파일 다운로드 지원</td></tr>
+      <tr><td><b>국가통계포털(KOSIS)</b></td><td class="mono">kosis.kr</td><td>인구, 경제, 사회 등 모든 국가 통계. 표 형태로 내려받기 쉬움</td></tr>
+      <tr><td><b>서울열린데이터광장</b></td><td class="mono">data.seoul.go.kr</td><td>서울 관련 생활 데이터 (교통, 환경, 상권 등)</td></tr>
+      <tr><td><b>기상자료개방포털</b></td><td class="mono">data.kma.go.kr</td><td>기온, 강수량 등 날씨 데이터. 기간·지역 지정 다운로드</td></tr>
+      <tr><td><b>Kaggle</b></td><td class="mono">kaggle.com</td><td>세계의 공개 데이터셋 (영어). 스포츠, 영화, 게임 데이터도 많음</td></tr>
+      <tr><td><b>직접 설문</b></td><td class="mono">forms.google.com</td><td>학교 친구들 대상 설문. 반드시 익명으로, 개인정보 문항 금지</td></tr>
+    </table></div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b1"><span class="bar"></span>분석 방법 고르기 <span class="tip">내 질문의 종류를 정하면 그래프가 정해집니다</span></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>알고 싶은 것</th><th>분석</th><th>그래프</th><th>예시 질문</th></tr>
+      <tr><td><b>집단 간 차이</b></td><td>비교</td><td>막대그래프</td><td>학년별 평균 수면시간은 다른가?</td></tr>
+      <tr><td><b>시간에 따른 변화</b></td><td>추세</td><td>선그래프</td><td>10년간 청소년 비만율은 어떻게 변했나?</td></tr>
+      <tr><td><b>값이 퍼진 정도</b></td><td>분포</td><td>히스토그램, 박스플롯</td><td>우리 반 통학 시간은 어떻게 분포하나?</td></tr>
+      <tr><td><b>두 변수의 관계</b></td><td>상관</td><td>산점도</td><td>기온이 오르면 전력 사용량도 늘어나는가?</td></tr>
+    </table></div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b1"><span class="bar"></span>해석 문장 쓰는 틀 ✍️ <span class="tip">그래프마다 이 3문장을 붙이면 해석 완성</span></div>
+    <div class="steps">
+      <div class="st"><div><b>관찰</b> — "그래프에서 ~한 경향이 나타난다." (수치를 포함해서)</div></div>
+      <div class="st"><div><b>해석</b> — "이는 ~ 때문으로 보인다." (근거 자료가 있으면 함께 제시)</div></div>
+      <div class="st"><div><b>한계</b> — "다만 ~이므로 단정할 수는 없다." (표본 수, 기간, 다른 요인 등)</div></div>
+    </div>
+    <div class="callout co-warn">⚠️ <b>상관관계 ≠ 인과관계!</b> 이런 함정을 스스로 지적하면 좋은 보고서가 됩니다. ex. '아이스크림 판매량과 물놀이 사고가 함께 늘어난다'고 해서 아이스크림이 사고의 원인은 아님 → 둘 다 <b>더위</b>가 원인</div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b1"><span class="bar"></span>진행 가이드 🗓️ <span class="tip">'오늘의 기록'은 활동 일지와 보고서에 그대로 들어갑니다</span></div>
+    <details class="acc" open>
+      <summary><span class="d-chip dc1">7/13 월</span> 질문 확정 · 데이터 확보 <span class="chev">▾</span></summary>
+      <div class="acc-body"><ol>
+        <li><b>'데이터로 답할 수 있는 질문' 만들기</b> — 나쁜 예: "환경 문제는 심각한가?" / 좋은 예: "최근 10년간 우리 지역 여름 평균기온은 몇 도 올랐고, 전력 사용량과 함께 움직였는가?"</li>
+        <li>데이터 구하는 곳에서 관련 데이터 검색, CSV 다운로드</li>
+        <li>데이터가 없으면 질문을 수정 <b>(질문보다 데이터가 우선)</b></li>
+        <li>활동 계획서 작성·제출</li>
+      </ol><div class="record">📝 오늘의 기록: 질문 1개, 내려받은 파일명, 데이터 출처(사이트·기관·연도)</div></div>
+    </details>
+    <details class="acc">
+      <summary><span class="d-chip dc1">7/14 화</span> 데이터 정리 · 분석 설계 <span class="chev">▾</span></summary>
+      <div class="acc-body"><ol>
+        <li>Sheets에 데이터 열기, 필요 없는 열 삭제</li>
+        <li>빈 칸(결측치) 처리 — 지우거나 제외하고, 몇 건 제외했는지 기록</li>
+        <li>단위·표기 통일 (예: '서울시'와 '서울' 통일)</li>
+        <li>'분석 방법 고르기'에서 내 분석과 그래프 종류 결정</li>
+      </ol><div class="record">📝 오늘의 기록: 정리 전후 데이터 행 수, 제외한 데이터와 이유, 선택한 분석 방법</div></div>
+    </details>
+    <details class="acc">
+      <summary><span class="d-chip dc1">7/15 수</span> 분석 · 시각화 <span class="chev">▾</span></summary>
+      <div class="acc-body"><ol>
+        <li><b>그래프 3개 이상 제작</b> (Sheets: 삽입→차트 / Orange: 위젯 연결)</li>
+        <li>그래프마다 제목, 축 이름, 단위, 출처 표기</li>
+        <li>각 그래프 아래 '해석 문장 틀' 3문장 작성</li>
+        <li>교사 피드백 받고 그래프 1개 이상 수정</li>
+      </ol><div class="record">📝 오늘의 기록: 그래프 파일·캡처, 해석 문장, 피드백 내용과 수정 사항</div></div>
+    </details>
+    <details class="acc">
+      <summary><span class="d-chip dc1">7/16 목</span> 보고서 · 공유 <span class="chev">▾</span></summary>
+      <div class="acc-body"><ol>
+        <li><b>보고서 구성</b>: 질문 → 데이터 소개(출처·기간·건수) → 분석 방법 → 결과(그래프+해석) → 결론 → 한계와 후속 탐구</li>
+        <li>발표 공유, 질문 받기</li>
+        <li>개인 활동 보고서 제출</li>
+      </ol><div class="record">📝 오늘의 기록: 최종 보고서, 발표 때 받은 질문과 나의 답</div></div>
+    </details>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b1"><span class="bar"></span>전 과정 따라 하기 🔭 <span class="tip">ex. "폭염은 전력 수요를 얼마나 끌어올리는가?" (에너지공학·경제학 진로 가상 예시)</span></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>단계</th><th>실제로 한 일</th></tr>
+      <tr><td><b>질문 만들기<br>(7/13)</b></td><td>"2016~2025년 여름철(6~8월) 서울의 일평균기온과 전국 최대전력수요는 어떤 관계이며, 기온이 1℃ 오르면 전력수요는 얼마나 변하는가?" → <b>변수 2개+기간+지역이 모두 들어간 질문</b></td></tr>
+      <tr><td><b>데이터 확보<br>(7/13)</b></td><td>기상자료개방포털에서 서울 일평균기온 CSV, 공공데이터포털에서 전력거래소 일별 최대전력수요 CSV 다운로드. 받은 즉시 출처(기관·자료명·기간)를 기록</td></tr>
+      <tr><td><b>데이터 정리<br>(7/14)</b></td><td>두 파일을 날짜 기준으로 한 시트에 합침(VLOOKUP 함수 활용). 전력수요는 요일의 영향이 크므로 '주말 여부' 열을 추가. 6~8월 데이터만 남김</td></tr>
+      <tr><td><b>분석<br>(7/15)</b></td><td>산점도(가로축 기온, 세로축 전력수요) + 추세선 추가. =CORREL() 함수로 상관계수 계산 → <b>r = 0.82</b>. 평일과 주말을 색으로 구분해 패턴 재확인<br><span style="color:#fbbf24">※ 상관계수(r)는 ±0.7 이상이면 강한 상관, ±0.4~0.7은 중간, ±0.4 미만은 약한 상관</span></td></tr>
+      <tr><td><b>해석<br>(7/15)</b></td><td>관찰: "기온과 최대전력수요는 상관계수 0.82의 강한 양의 상관을 보였고, 특히 28℃ 이상 구간에서 증가 폭이 가팔라졌다."<br>해석: "냉방 수요 급증 때문으로 보이며, 전력거래소 보고서의 설명과도 일치한다."<br>한계: "주말 효과·산업용 수요 등 다른 요인을 통제하지 못했고, 서울 기온만으로 전국 수요를 설명하는 데는 한계가 있다."</td></tr>
+      <tr><td><b>확장<br>(7/16)</b></td><td>후속 탐구 제안: "기온 예보만으로 다음 날 최대전력수요를 예측하는 간단한 식을 만들 수 있을까?"</td></tr>
+    </table></div>
+    <div class="callout co-info">💎 <b>이 예시의 수준 포인트</b>: 그래프를 '그리는' 데서 멈추지 않고 ① 상관계수라는 수치 근거 ② '28℃ 이상에서 가팔라진다'는 조건의 발견 ③ 통제하지 못한 변수 지적까지 나아갔습니다.</div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b1"><span class="bar"></span>주제 예시 (진로 계열별) 🎓 <span class="tip">그대로 써도 되고, 내 진로에 맞게 바꿔도 됩니다</span></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>진로 계열</th><th>주제 예시</th></tr>
+      <tr><td><b>사회·행정</b></td><td>지역별 청년 인구 이동과 일자리 수의 관계 / 우리 지역 1인 가구 증가 추이 분석</td></tr>
+      <tr><td><b>자연·공학</b></td><td>최근 10년 기온 변화와 전력 사용량의 상관 분석 / 미세먼지 농도의 계절별 분포</td></tr>
+      <tr><td><b>의·생명·보건</b></td><td>연도별 감염병 발생 추이 분석 / 청소년 수면시간과 스트레스 인식 설문 분석</td></tr>
+      <tr><td><b>교육·심리</b></td><td>학습 시간과 성적 만족도 설문 분석 / 학교급별 사교육 참여율 비교</td></tr>
+      <tr><td><b>경제·경영</b></td><td>소비자물가지수와 체감물가 설문 비교 / 우리 지역 상권별 개업·폐업 데이터 분석</td></tr>
+      <tr><td><b>스포츠·예술</b></td><td>프로야구 기록 데이터로 승률 요인 분석 / 연도별 영화 관객 수와 장르 변화</td></tr>
+    </table></div>
+    <div class="callout co-warn">🎯 핵심은 <b>'내 진로와 왜 연결되는지' 말할 수 있어야 한다</b>는 것!</div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b1"><span class="bar"></span>자주 하는 실수와 해결법 🚑</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>실수 😵</th><th>이렇게 하세요 ✅</th></tr>
+      <tr><td><b>주제가 넓어서 데이터를 못 찾음</b></td><td>질문을 '기간 + 지역 + 변수 2개'로 좁히세요. 데이터가 있는 질문이 좋은 질문입니다.</td></tr>
+      <tr><td><b>그래프만 있고 해석이 없음</b></td><td>그래프 1개당 해석 3문장(관찰·해석·한계)은 필수입니다.</td></tr>
+      <tr><td><b>상관을 인과로 단정</b></td><td>"관련이 있어 보인다"까지만 말하고, 다른 요인 가능성을 함께 적으세요.</td></tr>
+      <tr><td><b>출처 기록 누락</b></td><td>다운로드한 순간 바로 사이트명·기관·자료명·연도를 메모하세요. 나중에 다시 찾기 어렵습니다.</td></tr>
+      <tr><td><b>개인정보가 든 설문 원자료 사용</b></td><td>설문은 익명으로 만들고, 이름·연락처 문항 자체를 넣지 마세요.</td></tr>
+    </table></div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b1"><span class="bar"></span>제출 전 최종 점검 ✅ <span class="tip">클릭해서 체크해 보세요</span></div>
+    <div class="check-progress" data-for="cl1">0 / 5 완료</div>
+    <div class="checklist" id="cl1">
+      <div class="check" onclick="toggleCheck(this)"><span class="box">✓</span><span>질문이 한 문장으로 분명한가</span></div>
+      <div class="check" onclick="toggleCheck(this)"><span class="box">✓</span><span>데이터 출처(기관, 자료명, 연도)를 모두 적었는가</span></div>
+      <div class="check" onclick="toggleCheck(this)"><span class="box">✓</span><span>그래프 3개 이상, 각각 제목·축·단위가 있는가</span></div>
+      <div class="check" onclick="toggleCheck(this)"><span class="box">✓</span><span>그래프마다 해석 3문장이 붙어 있는가</span></div>
+      <div class="check" onclick="toggleCheck(this)"><span class="box">✓</span><span>한계와 후속 탐구 계획을 적었는가</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TYPE 2 ================= -->
+<div class="panel" id="panel2">
+  <div class="type-hero th2">
+    <div class="emoji">💡</div>
+    <h3><span style="color:var(--t2)">유형 2</span> 앱·웹·서비스 제작형</h3>
+    <p>학교·지역사회·진로 분야의 문제를 해결하는 앱·웹·서비스를 기획하고 시제품(프로토타입)을 만드는 활동</p>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b2"><span class="bar"></span>이런 사람에게 추천 🙋</div>
+    <div class="chips">
+      <span class="c">생활 속 불편함을 발견하면 '이런 게 있으면 좋겠다'는 생각이 자주 든다</span>
+      <span class="c">아이디어를 눈에 보이는 형태로 만드는 것이 좋다</span>
+      <span class="c">기획·디자인·경영·공학·창업 등의 진로 희망</span>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b2"><span class="bar"></span>최종 산출물 🎁</div>
+    <div class="grid g2">
+      <div class="card"><b style="color:var(--t2);font-size:.8rem;font-weight:800">필수</b>
+        <p style="font-size:.9rem;color:var(--sub);margin-top:8px">앱 기획서(문제 정의, 사용자, 핵심 기능 3개), 화면 흐름도, 시제품 화면(캡처 포함)</p></div>
+      <div class="card"><b style="color:var(--dim);font-size:.8rem;font-weight:800">선택</b>
+        <p style="font-size:.9rem;color:var(--sub);margin-top:8px">사용자 테스트 기록, 서비스 개선안</p></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b2"><span class="bar"></span>사전 준비 <span class="tip">첫날 아침까지!</span></div>
+    <div class="steps">
+      <div class="st"><div><b>구글 계정 준비</b> — App Inventor, AppSheet에 필요</div></div>
+      <div class="st"><div><b>Figma 계정 미리 가입</b> — figma.com (무료)</div></div>
+      <div class="st"><div><b>평소 느낀 불편함 3가지</b> 미리 메모해 오기</div></div>
+      <div class="st"><div><b>노트북 지참 권장</b></div></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b2"><span class="bar"></span>사용 도구 🧰</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>도구</th><th>접속</th><th>무엇에 쓰나</th><th>사용 팁</th></tr>
+      <tr><td><b>Figma</b></td><td class="mono">figma.com</td><td>화면 디자인, 와이어프레임, 클릭되는 프로토타입</td><td>코딩 없이 화면 흐름을 만들 수 있음. 제작이 어려우면 Figma만으로도 완성 가능</td></tr>
+      <tr><td><b>MIT App Inventor</b></td><td class="mono">appinventor.mit.edu</td><td>블록 조립으로 실제 작동하는 안드로이드 앱 제작</td><td>튜토리얼(Hello Purr 등)을 30분 따라 한 뒤 시작하면 빠름</td></tr>
+      <tr><td><b>AppSheet</b></td><td class="mono">appsheet.com</td><td>구글 시트를 앱으로 변환</td><td>시트에 데이터 표를 먼저 만들면 목록·상세·입력 화면이 자동 생성</td></tr>
+      <tr><td><b>Glide</b></td><td class="mono">glideapps.com</td><td>시트 기반 노코드 앱</td><td>AppSheet보다 화면이 예쁨. 무료 한도 내에서 사용</td></tr>
+      <tr><td><b>스마트메이커</b></td><td class="mono">smartmaker.com</td><td>노코드 앱 제작(국산)</td><td>한국어 지원. 기초 화면·기능 구현에 활용</td></tr>
+    </table></div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b2"><span class="bar"></span>첫 단계: 문제 정의 <span class="star">★★★</span> <span class="tip">좋은 앱은 기능이 아니라 '문제'에서 출발합니다</span></div>
+    <div class="steps">
+      <div class="st"><div><b>불편함 10개 쓰기</b> — 학교생활, 통학, 공부, 지역, 내 진로 분야에서 겪은 불편함을 10개 나열</div></div>
+      <div class="st"><div><b>1개 고르기</b> — 기준: ① 내가 직접 겪어 잘 아는 문제 ② 관련 자료를 구할 수 있는 문제 ③ 4일 안에 화면으로 보여줄 수 있는 문제</div></div>
+      <div class="st"><div><b>문제 문장 만들기</b> — "(누가) (어떤 상황에서) (무엇 때문에) 불편하다" 형태로 한 문장</div></div>
+      <div class="st"><div><b>기존 서비스 3개 조사</b> — 비슷한 앱·서비스를 검색해 장점, 단점, 내 아이디어와의 차이를 표로 정리 → 이 표가 보고서의 핵심 근거!</div></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b2"><span class="bar"></span>핵심 기능은 3개까지만 ✂️</div>
+    <div class="callout co-danger">🚨 4일짜리 프로젝트에서 <b>가장 흔한 실패는 기능 욕심</b>입니다. 아래 규칙을 지키세요.</div>
+    <div class="steps" style="margin-top:14px">
+      <div class="st"><div>핵심 기능은 <b>최대 3개</b>. '이 기능이 없으면 이 앱이 아니다' 싶은 것만 남기기</div></div>
+      <div class="st"><div><b>로그인·회원가입은 만들지 않기</b> → 시간을 다 잡아먹는 대표 기능입니다</div></div>
+      <div class="st"><div>알림, 채팅, 결제 등 복잡한 기능은 <b>'향후 계획'으로 기획서에만</b> 적기</div></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b2"><span class="bar"></span>화면 흐름도 그리기 ✏️</div>
+    <div class="steps">
+      <div class="st"><div>종이에 네모(화면)를 그리고 화살표(이동)로 연결 — <b>첫 화면 → 목록 → 상세 → 입력</b> 정도면 충분</div></div>
+      <div class="st"><div>화면은 <b>4~6개를 넘지 않게</b></div></div>
+      <div class="st"><div>각 화면에 들어갈 요소(버튼, 목록, 입력창)를 낙서 수준으로 표시</div></div>
+      <div class="st"><div>종이 스케치를 <b>사진으로 남기고</b>(보고서 자료), Figma로 옮겨 그리기</div></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b2"><span class="bar"></span>도구별 최소 완성 기준 🏁 <span class="tip">이 기준을 넘으면 '완성'! 그 이상은 보너스</span></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>도구</th><th>4일 안의 최소 완성 기준</th></tr>
+      <tr><td><b>Figma</b></td><td>화면 4개 이상 + 버튼 클릭 시 화면이 이동하는 프로토타입</td></tr>
+      <tr><td><b>App Inventor</b></td><td>화면 2개 + 버튼·입력·화면 전환이 실제로 작동</td></tr>
+      <tr><td><b>AppSheet / Glide</b></td><td>시트 데이터 연결 + 목록 보기 + 상세 보기 + 새 항목 입력</td></tr>
+      <tr><td><b>스마트메이커</b></td><td>기초 화면 2개 + 핵심 기능 1개 작동</td></tr>
+    </table></div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b2"><span class="bar"></span>사용자 테스트 방법 🧪 <span class="tip">3일차(7/15) 오후</span></div>
+    <div class="steps">
+      <div class="st"><div>친구 3명에게 시제품을 주고 <b>과제를 말합니다</b>. (예: "분실물을 등록해 봐")</div></div>
+      <div class="st"><div><b>설명하지 말고 지켜봅니다.</b> 어디서 머뭇거리는지가 발견 지점입니다.</div></div>
+      <div class="st"><div>기록표에 적습니다 — 테스터 / 과제 / 막힌 곳 / 한 말 / 고칠 점</div></div>
+      <div class="st"><div>가장 많이 나온 문제 <b>1가지를 골라 다음 날 수정</b>합니다.</div></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b2"><span class="bar"></span>진행 가이드 🗓️ <span class="tip">'오늘의 기록'은 활동 일지와 보고서에 그대로 들어갑니다</span></div>
+    <details class="acc" open>
+      <summary><span class="d-chip dc2">7/13 월</span> 문제 정의 · 기존 서비스 분석 <span class="chev">▾</span></summary>
+      <div class="acc-body"><ol>
+        <li>불편함 10개 → 1개 선택 → <b>문제 문장 작성</b></li>
+        <li>사용자 정하기 (누가 쓸 앱인가)</li>
+        <li>기존 유사 서비스 3개 조사·비교표 작성</li>
+        <li>활동 계획서 작성·제출</li>
+      </ol><div class="record">📝 오늘의 기록: 문제 문장, 기존 서비스 비교표, 내 아이디어의 차별점 한 줄</div></div>
+    </details>
+    <details class="acc">
+      <summary><span class="d-chip dc2">7/14 화</span> 기획 · 화면 설계 <span class="chev">▾</span></summary>
+      <div class="acc-body"><ol>
+        <li>핵심 기능 3개 확정 <b>(로그인 제외!)</b></li>
+        <li>종이에 화면 흐름도 스케치 → 사진 촬영</li>
+        <li>Figma로 와이어프레임 제작</li>
+        <li>사용할 제작 도구 결정 ('최소 완성 기준' 참고)</li>
+      </ol><div class="record">📝 오늘의 기록: 화면 흐름도 사진, 와이어프레임 캡처, 기능 3개와 선정 이유</div></div>
+    </details>
+    <details class="acc">
+      <summary><span class="d-chip dc2">7/15 수</span> 시제품 제작 · 사용자 테스트 <span class="chev">▾</span></summary>
+      <div class="acc-body"><ol>
+        <li>오전: 선택한 도구로 시제품 제작 (최소 완성 기준 목표)</li>
+        <li>오후: 친구 3명 사용자 테스트, 기록표 작성</li>
+        <li>교사 피드백 받기</li>
+      </ol><div class="record">📝 오늘의 기록: 시제품 화면 캡처, 테스트 기록표, 발견한 문제 목록</div></div>
+    </details>
+    <details class="acc">
+      <summary><span class="d-chip dc2">7/16 목</span> 개선 · 발표 <span class="chev">▾</span></summary>
+      <div class="acc-body"><ol>
+        <li>테스트에서 나온 문제 1가지 수정</li>
+        <li><b>기획서 완성</b>: 문제 → 사용자 → 기존 서비스 분석 → 핵심 기능 → 화면 → 테스트 결과 → 개선 → 향후 계획</li>
+        <li>시연·발표, 개인 활동 보고서 제출</li>
+      </ol><div class="record">📝 오늘의 기록: 수정 전후 비교 캡처, 최종 기획서</div></div>
+    </details>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b2"><span class="bar"></span>전 과정 따라 하기 🔭 <span class="tip">ex. "교내 분실물 등록·조회 서비스" (서비스 기획·경영 진로 가상 예시)</span></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>단계</th><th>실제로 한 일</th></tr>
+      <tr><td><b>문제 문장<br>(7/13)</b></td><td>"물건을 잃어버린 학생이, 분실물이 들어왔는지 알 방법이 없어서, 교무실 앞 보관함을 며칠씩 직접 뒤져야 한다."</td></tr>
+      <tr><td><b>기존 서비스 분석<br>(7/13)</b></td><td>커뮤니티 게시판(접근성 좋음 / 사진·검색이 정리 안 됨), 중고거래 앱 분실물 탭(위치 기반 / 교내 특화 아님), 종이 게시판(누구나 봄 / 실시간 아님)<br>→ <b>내 차별점: 학교 장소 태그 + '보관중/주인 찾음' 상태 관리</b></td></tr>
+      <tr><td><b>핵심 기능 3개<br>(7/14)</b></td><td>① 사진과 습득 장소를 붙여 분실물 등록 ② 종류·장소 필터로 검색 ③ 상태 변경(보관중 → 주인 찾음)</td></tr>
+      <tr><td><b>데이터 표 설계<br>(7/14)</b></td><td>구글 시트에 열 설계: 물품명 / 종류 / 습득 장소 / 습득일 / 사진 / 상태 / 보관 위치 → 가상 데이터 15건 입력<br>→ <b>화면보다 데이터 표를 먼저 설계하는 것이 실제 서비스 기획의 순서!</b></td></tr>
+      <tr><td><b>시제품<br>(7/15)</b></td><td>Glide에 시트 연결 → 홈(최근 등록 목록) · 검색(필터) · 상세(사진+보관 위치) · 등록(입력 폼) 4개 화면 구성</td></tr>
+      <tr><td><b>테스트·개선<br>(7/15~16)</b></td><td>친구 3명에게 "네 이어폰을 찾아 봐" 과제 부여 → 2명이 '종류' 필터를 못 찾음 → 필터 버튼을 화면 상단으로 이동. 테스트 기록표와 수정 전후 캡처를 보고서에 수록</td></tr>
+    </table></div>
+    <div class="callout co-info">💎 <b>이 예시의 수준 포인트</b>: 기능을 먼저 만들지 않고 ① 기존 서비스와의 차별점을 근거로 세우고 ② 데이터 표부터 설계했으며 ③ 개선을 '테스트 결과'라는 근거로 정당화했습니다.</div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b2"><span class="bar"></span>주제 예시 (진로 계열별) 🎓 <span class="tip">그대로 써도 되고, 내 진로에 맞게 바꿔도 됩니다</span></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>진로 계열</th><th>주제 예시</th></tr>
+      <tr><td><b>교육·사회</b></td><td>학교 분실물 등록·조회 앱 / 지역 청소년 스터디 공간 지도</td></tr>
+      <tr><td><b>환경</b></td><td>급식 잔반 줄이기 투표·통계 앱 / 교내 분리배출 위치 안내 서비스</td></tr>
+      <tr><td><b>의·생명·보건</b></td><td>복약 시간 알림·기록 앱 / 학생 건강 습관 체크리스트 서비스</td></tr>
+      <tr><td><b>경제·경영</b></td><td>교내 중고 교재 나눔 게시판 / 지역 소상공인 홍보 페이지</td></tr>
+      <tr><td><b>진로·기타</b></td><td>전공 체험 후기 아카이브 / 동아리 활동 기록·홍보 앱</td></tr>
+    </table></div>
+    <div class="callout co-warn">🎯 핵심은 <b>'내 진로와 왜 연결되는지' 말할 수 있어야 한다</b>는 것!</div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b2"><span class="bar"></span>자주 하는 실수와 해결법 🚑</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>실수 😵</th><th>이렇게 하세요 ✅</th></tr>
+      <tr><td><b>기능을 많이 넣으려다 하나도 완성 못 함</b></td><td>핵심 기능 3개, 로그인 금지 규칙을 지키세요.</td></tr>
+      <tr><td><b>디자인만 4일 내내 다듬음</b></td><td>와이어프레임은 흑백 네모로 충분합니다. 흐름이 먼저, 꾸미기는 마지막입니다.</td></tr>
+      <tr><td><b>테스트 없이 발표</b></td><td>친구 3명 테스트는 필수입니다. 테스트 기록이 보고서의 가장 좋은 재료입니다.</td></tr>
+      <tr><td><b>실제 학생 정보를 앱에 넣음</b></td><td>데이터는 전부 가상으로 만들어 넣으세요.</td></tr>
+    </table></div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b2"><span class="bar"></span>제출 전 최종 점검 ✅ <span class="tip">클릭해서 체크해 보세요</span></div>
+    <div class="check-progress" data-for="cl2">0 / 5 완료</div>
+    <div class="checklist" id="cl2">
+      <div class="check" onclick="toggleCheck(this)"><span class="box">✓</span><span>문제 문장과 사용자 정의가 있는가</span></div>
+      <div class="check" onclick="toggleCheck(this)"><span class="box">✓</span><span>기존 서비스 3개 비교표가 있는가</span></div>
+      <div class="check" onclick="toggleCheck(this)"><span class="box">✓</span><span>핵심 기능이 3개 이내인가</span></div>
+      <div class="check" onclick="toggleCheck(this)"><span class="box">✓</span><span>시제품이 최소 완성 기준을 넘는가</span></div>
+      <div class="check" onclick="toggleCheck(this)"><span class="box">✓</span><span>사용자 테스트 기록과 개선 내용이 있는가</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TYPE 3 ================= -->
+<div class="panel" id="panel3">
+  <div class="type-hero th3">
+    <div class="emoji">⚡</div>
+    <h3><span style="color:var(--t3)">유형 3</span> 바이브 코딩형</h3>
+    <p>자연어(한국어)로 원하는 것을 설명하면 AI가 코드를 만들어 주는 도구로, 실제 작동하는 웹·앱 프로토타입을 만들고 고쳐 나가는 활동</p>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b3"><span class="bar"></span>이런 사람에게 추천 🙋</div>
+    <div class="chips">
+      <span class="c">실제로 작동하는 결과물을 만들고 싶다</span>
+      <span class="c">코딩을 몰라도 도전하고 싶다 / 코딩을 좀 알아서 더 빨리 만들고 싶다</span>
+      <span class="c">소프트웨어·공학 계열 진로이거나, AI 도구 활용 경험을 쌓고 싶다</span>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b3"><span class="bar"></span>최종 산출물 🎁</div>
+    <div class="grid g2">
+      <div class="card"><b style="color:var(--t3);font-size:.8rem;font-weight:800">필수</b>
+        <p style="font-size:.9rem;color:var(--sub);margin-top:8px">작동하는 웹·앱 프로토타입(링크 또는 시연 영상·캡처), <b style="color:var(--txt)">프롬프트 기록표</b>, 오류 해결 과정 기록</p></div>
+      <div class="card"><b style="color:var(--dim);font-size:.8rem;font-weight:800">선택</b>
+        <p style="font-size:.9rem;color:var(--sub);margin-top:8px">배포 링크, 코드 핵심 부분에 대한 나의 설명</p></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b3"><span class="bar"></span>사전 준비 <span class="tip">첫날 아침까지!</span></div>
+    <div class="steps">
+      <div class="st"><div><b>Replit, bolt.new, v0.dev 중 1~2개 계정을 전날 미리 가입</b> (구글 계정으로 가입 가능)</div></div>
+      <div class="st"><div>무료 사용량(크레딧)에 한도가 있으므로 <b>도구를 2개 준비해 두면 안전</b></div></div>
+      <div class="st"><div><b>노트북 필수 권장</b> — 스마트폰으로는 사실상 불가능</div></div>
+      <div class="st"><div>만들고 싶은 것 <b>1문장과 기능 3개</b>를 미리 생각해 오기</div></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b3"><span class="bar"></span>사용 도구 🧰</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>도구</th><th>접속</th><th>무엇에 쓰나</th><th>사용 팁</th></tr>
+      <tr><td><b>Replit</b></td><td class="mono">replit.com</td><td>AI 에이전트에게 말로 요청해 웹·앱 생성, 브라우저에서 바로 실행</td><td>무료 한도 있음. 처음 요청을 자세히 쓸수록 크레딧 절약</td></tr>
+      <tr><td><b>bolt.new</b></td><td class="mono">bolt.new</td><td>채팅으로 웹앱 생성·수정</td><td>속도가 빠름. 하루 무료 토큰 한도에 주의</td></tr>
+      <tr><td><b>v0</b></td><td class="mono">v0.dev</td><td>화면(UI) 생성에 특히 강함</td><td>디자인이 중요한 프로젝트에 적합</td></tr>
+      <tr><td><b>ChatGPT / Claude</b></td><td class="mono">chatgpt.com / claude.ai</td><td>코드 조각 생성, 오류 설명, 코드 해설</td><td>위 도구의 크레딧이 떨어졌을 때 코드를 받아 붙이는 용도로도 활용</td></tr>
+    </table></div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b3"><span class="bar"></span>좋은 프롬프트 쓰는 법 🔑 <span class="tip">이 유형의 핵심 기술!</span></div>
+    <div class="callout co-danger">🚨 첫 프롬프트에 아래 5가지를 모두 넣으세요. 막연하게 시작하면 <b>수정 요청만 반복하다 크레딧이 끝납니다.</b></div>
+    <div class="steps" style="margin-top:14px">
+      <div class="st"><div><b>무엇을</b> — 만들려는 것 한 문장 (ex. "고3을 위한 공부 시간 기록 웹앱")</div></div>
+      <div class="st"><div><b>누구를 위해</b> — 사용자와 사용 상황</div></div>
+      <div class="st"><div><b>기능 목록</b> — 3개 이내, 번호를 붙여서</div></div>
+      <div class="st"><div><b>화면·디자인</b> — 페이지 구성, 색·분위기 (ex. "파란색 계열, 모바일 화면 기준")</div></div>
+      <div class="st"><div><b>예시 데이터</b> — 화면에 넣을 가상 데이터 몇 개</div></div>
+    </div>
+    <div class="quote">💬 <b>실제 예시 프롬프트</b><br><br>"고등학교 3학년을 위한 공부 시간 기록 웹앱을 만들어 줘. 기능은 ① 과목을 선택하고 타이머로 공부 시간을 기록 ② 오늘 공부한 시간을 과목별 막대그래프로 보기 ③ 일주일 총 공부 시간 표시. 화면은 모바일 기준, 파란색 계열로 깔끔하게. 과목은 국어·수학·영어·탐구를 기본으로 넣어 줘. 로그인 기능은 필요 없어."</div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b3"><span class="bar"></span>수정 요청 3규칙 🛠️</div>
+    <div class="steps">
+      <div class="st"><div><b>한 번에 하나만</b> — "그래프 색을 바꾸고 타이머도 고치고 글꼴도..."(❌) → 하나씩 순서대로</div></div>
+      <div class="st"><div><b>구체적으로</b> — "더 예쁘게"(❌) → "막대그래프의 막대 색을 과목마다 다르게 해 줘"(⭕)</div></div>
+      <div class="st"><div><b>오류는 그대로 붙여넣기</b> — 에러 메시지나 이상한 동작을 캡처·복사해서 "이 오류를 고쳐 줘"라고 전달</div></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b3"><span class="bar"></span>프롬프트 기록표 📋 <span class="tip">= 곧 활동 기록! 요청할 때마다 한 줄씩</span></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>번호</th><th>내 요청(프롬프트 요약)</th><th>AI 결과</th><th>판단(채택/수정/실패)과 이유</th></tr>
+      <tr><td><b>1</b></td><td>공부 시간 기록 웹앱 최초 생성</td><td>타이머·그래프 포함 화면 생성됨</td><td>채택. 단, 그래프가 안 보임 → 2번 요청</td></tr>
+      <tr><td><b>2</b></td><td>그래프 미표시 오류 메시지 전달</td><td>라이브러리 문제 수정됨</td><td>채택</td></tr>
+      <tr><td>...</td><td></td><td></td><td></td></tr>
+    </table></div>
+    <div class="callout co-danger">🚨 <b>이 표가 없으면 보고서에 쓸 내용이 없습니다.</b></div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b3"><span class="bar"></span>크레딧(무료 사용량) 아끼는 법 💰</div>
+    <div class="steps">
+      <div class="st"><div>첫 프롬프트를 <b>5요소로 자세히</b> → 수정 횟수 감소</div></div>
+      <div class="st"><div>작은 수정(문구, 색)은 코드에서 직접 고치거나 ChatGPT에게 해당 부분만 물어보기</div></div>
+      <div class="st"><div><b>화면 캡처를 자주 남겨 두기</b> — 크레딧이 끝나도 캡처로 보고서 작성 가능</div></div>
+      <div class="st"><div>도구 한도가 끝나면 다른 도구로 이동 (그래서 계정 2개 준비)</div></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b3"><span class="bar"></span>코드를 이해하고 있다는 증거 남기기 🧠</div>
+    <div class="quote">AI가 만든 결과라도 <b>핵심 동작 1가지는 설명할 수 있어야 합니다.</b> AI에게 "타이머 기능이 코드에서 어떻게 작동하는지 고등학생 수준으로 설명해 줘"라고 요청하고, 그 설명을 내 언어로 요약해 보고서에 넣으세요. 이것이 <b>'도구를 쓴 학생'과 '도구로 탐구한 학생'의 차이</b>입니다.</div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b3"><span class="bar"></span>진행 가이드 🗓️ <span class="tip">'오늘의 기록'은 활동 일지와 보고서에 그대로 들어갑니다</span></div>
+    <details class="acc" open>
+      <summary><span class="d-chip dc3">7/13 월</span> 기획 · 첫 프롬프트 설계 <span class="chev">▾</span></summary>
+      <div class="acc-body"><ol>
+        <li>만들 것 1문장 + 사용자 + 기능 3개 확정 <b>(진로와 연결!)</b></li>
+        <li>비슷한 서비스 1~2개 검색해 참고할 점 메모</li>
+        <li>5요소 프롬프트 작성 <b>(종이/문서에 먼저!)</b></li>
+        <li>활동 계획서 작성·제출</li>
+      </ol><div class="record">📝 오늘의 기록: 1문장 정의, 기능 3개, 첫 프롬프트 전문</div></div>
+    </details>
+    <details class="acc">
+      <summary><span class="d-chip dc3">7/14 화</span> 첫 프로토타입 <span class="chev">▾</span></summary>
+      <div class="acc-body"><ol>
+        <li>도구 접속, 첫 프롬프트 입력</li>
+        <li>결과 화면 캡처 (수정 전 모습 보존)</li>
+        <li>수정 요청 3규칙대로 고치기 (기록표 작성하며)</li>
+        <li>오늘 종료 전 작동 화면 캡처·링크 저장</li>
+      </ol><div class="record">📝 오늘의 기록: 프롬프트 기록표, 수정 전후 캡처</div></div>
+    </details>
+    <details class="acc">
+      <summary><span class="d-chip dc3">7/15 수</span> 기능 완성 · 오류 해결 <span class="chev">▾</span></summary>
+      <div class="acc-body"><ol>
+        <li>남은 기능 완성, 예시 데이터·내용 채우기</li>
+        <li>오류 발생 시: 메시지 복사 → AI에 전달 → 해결 과정 기록 <b>(오류는 보고서의 좋은 재료!)</b></li>
+        <li>핵심 기능 1개 코드 설명 요청 → 내 언어로 요약</li>
+        <li>교사 피드백 반영</li>
+      </ol><div class="record">📝 오늘의 기록: 오류와 해결 과정, 코드 설명 요약문</div></div>
+    </details>
+    <details class="acc">
+      <summary><span class="d-chip dc3">7/16 목</span> 마무리 · 발표 <span class="chev">▾</span></summary>
+      <div class="acc-body"><ol>
+        <li>배포 링크 확보(가능한 도구의 경우) or 시연 영상·캡처 정리</li>
+        <li>프롬프트 기록표 최종 정리 (총 요청 횟수, 채택/실패 수)</li>
+        <li>시연·발표, 개인 활동 보고서 제출</li>
+      </ol><div class="record">📝 오늘의 기록: 최종 링크/영상, 기록표 요약, 아쉬운 점과 후속 계획</div></div>
+    </details>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b3"><span class="bar"></span>전 과정 따라 하기 🔭 <span class="tip">ex. '공부 시간 기록 웹앱'의 프롬프트 기록표가 채워진 모습</span></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>번호</th><th>내 요청</th><th>AI 결과</th><th>판단과 이유</th></tr>
+      <tr><td><b>1</b></td><td>5요소 프롬프트로 최초 생성</td><td>타이머·그래프가 있는 화면 생성됨</td><td>채택. 단, 시작 버튼이 작동 안 함 → 2번</td></tr>
+      <tr><td><b>2</b></td><td>"시작을 눌러도 타이머가 안 움직여. 콘솔 오류: Uncaught TypeError: Cannot read properties of null" (오류 원문 그대로 전달)</td><td>버튼 연결 코드 수정됨</td><td>채택. <b>오류 원문을 주니 한 번에 해결</b></td></tr>
+      <tr><td><b>3</b></td><td>"새로고침하면 기록이 사라져. 브라우저를 닫았다 열어도 기록이 유지되게 해 줘"</td><td>브라우저 저장소(localStorage) 저장 기능 추가</td><td>채택. <b>기능 이름을 몰라도 '문제 상황'을 설명하면 AI가 방법을 찾음</b></td></tr>
+      <tr><td><b>4</b></td><td>"주간 누적은 막대그래프, 오늘 공부는 도넛 차트로 나눠서 보여 줘"</td><td>차트 2종으로 분리됨</td><td>수정 요청 1회 추가 (과목별 색 구분)</td></tr>
+      <tr><td><b>5</b></td><td>"모바일 화면 폭 기준으로 정렬해 줘"</td><td>모바일 레이아웃 적용</td><td>채택</td></tr>
+      <tr><td><b>6</b></td><td>"공부 기록이 어디에 어떻게 저장되는지 고등학생 수준으로 설명해 줘"</td><td>저장 원리 설명 받음</td><td><b>내 언어로 요약해 보고서에 수록</b></td></tr>
+    </table></div>
+    <div class="callout co-info">💎 <b>특히 3번과 6번 같은 요청이 활동의 수준을 끌어올립니다.</b><br><br>→ 6번 설명을 내 언어로 요약한 예: "기록은 서버가 아니라 브라우저 안의 작은 저장소(localStorage)에 '과목: 누적 초' 형태로 저장되고, 페이지를 열 때 이 값을 읽어 그래프를 다시 그린다. 서버가 없으므로 다른 기기와 공유되지 않는 것이 한계이고, 이를 해결하려면 데이터베이스가 필요하다." — 이 두 문장이 <b>'도구를 쓴 것'과 '원리를 탐구한 것'의 차이</b>를 만듭니다.</div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b3"><span class="bar"></span>주제 예시 (진로 계열별) 🎓 <span class="tip">그대로 써도 되고, 내 진로에 맞게 바꿔도 됩니다</span></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>진로 계열</th><th>주제 예시</th></tr>
+      <tr><td><b>교육·심리</b></td><td>진로 성향 자가진단 테스트 웹 / 공부 시간 기록·통계 웹앱</td></tr>
+      <tr><td><b>사회·행정</b></td><td>우리 동네 문화재·명소 소개 지도 웹 / 학급 투표·설문 웹</td></tr>
+      <tr><td><b>의·생명·보건</b></td><td>운동 루틴 기록 웹앱 / 물 마시기·수면 습관 트래커</td></tr>
+      <tr><td><b>경제·경영</b></td><td>모의 용돈 가계부 웹앱 / 동아리 굿즈 주문 정리 페이지</td></tr>
+      <tr><td><b>공학·SW</b></td><td>단위 변환+공식 계산기 웹 / 간단한 미니게임 (진로가 게임 개발일 때)</td></tr>
+    </table></div>
+    <div class="callout co-warn">🎯 핵심은 <b>'내 진로와 왜 연결되는지' 말할 수 있어야 한다</b>는 것!</div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b3"><span class="bar"></span>자주 하는 실수와 해결법 🚑</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>실수 😵</th><th>이렇게 하세요 ✅</th></tr>
+      <tr><td><b>프롬프트 기록을 안 함</b></td><td>기록표 없이는 '4일간 뭘 탐구했는지' 증명할 수 없습니다. 요청 즉시 한 줄씩 적으세요.</td></tr>
+      <tr><td><b>첫날에 크레딧 소진</b></td><td>첫 프롬프트를 자세히, 수정은 하나씩. 작은 수정은 직접 하기.</td></tr>
+      <tr><td><b>AI 결과를 이해 없이 제출</b></td><td>핵심 기능 1개는 설명 요청 → 내 언어로 요약해 두세요.</td></tr>
+      <tr><td><b>실제 개인정보를 예시 데이터로 사용</b></td><td>이름·연락처는 전부 가상으로 만드세요.</td></tr>
+      <tr><td><b>완성도에 집착해 밤샘</b></td><td>완성도보다 과정 기록이 평가의 중심입니다. 미완성이어도 기록이 충실하면 좋은 활동입니다.</td></tr>
+    </table></div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b3"><span class="bar"></span>제출 전 최종 점검 ✅ <span class="tip">클릭해서 체크해 보세요</span></div>
+    <div class="check-progress" data-for="cl3">0 / 5 완료</div>
+    <div class="checklist" id="cl3">
+      <div class="check" onclick="toggleCheck(this)"><span class="box">✓</span><span>프롬프트 기록표가 채워져 있는가 (요청·결과·판단)</span></div>
+      <div class="check" onclick="toggleCheck(this)"><span class="box">✓</span><span>수정 전후 캡처가 있는가</span></div>
+      <div class="check" onclick="toggleCheck(this)"><span class="box">✓</span><span>오류 1개 이상의 해결 과정이 기록됐는가</span></div>
+      <div class="check" onclick="toggleCheck(this)"><span class="box">✓</span><span>핵심 기능 1개를 내 언어로 설명했는가</span></div>
+      <div class="check" onclick="toggleCheck(this)"><span class="box">✓</span><span>링크·영상·캡처 중 하나로 결과를 보여줄 수 있는가</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TYPE 4 ================= -->
+<div class="panel" id="panel4">
+  <div class="type-hero th4">
+    <div class="emoji">🤖</div>
+    <h3><span style="color:var(--t4)">유형 4</span> AI 모델·챗봇 제작형</h3>
+    <p>이미지·소리·자세를 인식하는 AI 모델을 직접 학습시키거나, 특정 목적의 챗봇을 설계하고 성능을 테스트하는 활동</p>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b4"><span class="bar"></span>이런 사람에게 추천 🙋</div>
+    <div class="chips">
+      <span class="c">AI가 어떻게 배우고 판단하는지 원리가 궁금하다</span>
+      <span class="c">만들고 → 테스트하고 → 개선하는 실험 과정이 좋다</span>
+      <span class="c">AI·데이터·공학·심리·교육 계열 진로 희망</span>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b4"><span class="bar"></span>최종 산출물 🎁</div>
+    <div class="grid g2">
+      <div class="card"><b style="color:var(--t4);font-size:.8rem;font-weight:800">필수</b>
+        <p style="font-size:.9rem;color:var(--sub);margin-top:8px">작동하는 인식 모델 또는 챗봇, <b style="color:var(--txt)">테스트 기록표(20회 이상)와 정확도 계산</b>, 오답 원인(편향) 분석</p></div>
+      <div class="card"><b style="color:var(--dim);font-size:.8rem;font-weight:800">선택</b>
+        <p style="font-size:.9rem;color:var(--sub);margin-top:8px">개선 전후 성능 비교, 활용 시나리오 제안서</p></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b4"><span class="bar"></span>사전 준비 <span class="tip">첫날 아침까지!</span></div>
+    <div class="steps">
+      <div class="st"><div><b>구글 계정 준비</b> (Teachable Machine)</div></div>
+      <div class="st"><div>인식 모델을 만들 거면: <b>웹캠 있는 노트북 + 인식시킬 물건</b>(예: 재활용품 샘플) 준비</div></div>
+      <div class="st"><div>챗봇을 만들 거면: 챗봇에게 학습시킬 <b>공개 자료</b>(학교 홈페이지 공지, 공개 문서 등) 준비</div></div>
+      <div class="st"><div>챗봇 제작 시 <b>Poe(poe.com), Dify(dify.ai), Botpress(botpress.com) 중 하나 미리 가입</b></div></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b4"><span class="bar"></span>사용 도구 🧰</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>도구</th><th>접속</th><th>무엇에 쓰나</th><th>사용 팁</th></tr>
+      <tr><td><b>Teachable Machine</b></td><td class="mono">teachablemachine.withgoogle.com</td><td>이미지·소리·자세 인식 모델을 설치 없이 제작</td><td>가장 빠른 시작 — 웹캠으로 그 자리에서 학습 데이터 촬영 가능</td></tr>
+      <tr><td><b>Poe</b></td><td class="mono">poe.com</td><td>프롬프트 기반 챗봇 제작</td><td>무료로 나만의 봇 생성 가능</td></tr>
+      <tr><td><b>Dify / Botpress</b></td><td class="mono">dify.ai / botpress.com</td><td>지식 문서 연결형 챗봇 제작</td><td>문서를 올리면 그 내용으로 답하는 챗봇 구성 가능</td></tr>
+      <tr><td><b>ChatGPT · Claude</b></td><td class="mono">chatgpt.com / claude.ai</td><td>챗봇 페르소나 프롬프트 설계·개선</td><td>챗봇 규칙 문장을 다듬을 때 활용</td></tr>
+    </table></div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b4"><span class="bar"></span>갈래 선택: 인식 모델 vs 챗봇 🔀</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>구분</th><th>인식 모델 (Teachable Machine)</th><th>챗봇 (Poe·Dify 등)</th></tr>
+      <tr><td><b>만드는 것</b></td><td>이미지·소리·자세를 구분하는 AI</td><td>질문에 답하는 대화형 AI</td></tr>
+      <tr><td><b>핵심 재료</b></td><td>직접 촬영·수집한 학습 데이터</td><td>안내할 지식 자료 + 페르소나 프롬프트</td></tr>
+      <tr><td><b>적합한 사람</b></td><td>실물을 다루는 실험이 좋은 사람</td><td>글·시나리오 설계가 좋은 사람</td></tr>
+      <tr><td><b>탐구 포인트</b></td><td>데이터 양·다양성에 따른 정확도 변화</td><td>규칙·지식에 따른 답변 품질 변화</td></tr>
+    </table></div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b4"><span class="bar"></span>인식 모델 만들기 📷 <span class="tip">Teachable Machine 단계</span></div>
+    <div class="steps">
+      <div class="st"><div><b>프로젝트 선택</b>: 사이트 접속 → '이미지 프로젝트'(또는 오디오·포즈) 선택</div></div>
+      <div class="st"><div><b>클래스 설계</b>: 구분할 종류를 2~4개로 정하기 (예: 캔 / 페트병 / 종이 / 일반쓰레기)</div></div>
+      <div class="st"><div><b>데이터 수집</b>: 클래스마다 웹캠으로 50장 이상 촬영 — <b>각도, 거리, 배경, 조명을 다양하게!</b></div></div>
+      <div class="st"><div><b>학습</b>: '모델 학습' 버튼 클릭 (1~2분)</div></div>
+      <div class="st"><div><b>테스트</b>: 학습에 쓰지 않은 새 물건·장면으로 테스트 (테스트표에 기록)</div></div>
+      <div class="st"><div><b>개선</b>: 오답이 나온 상황의 데이터를 추가 촬영 → 재학습 → 재테스트 <b>(이 반복이 탐구의 핵심)</b></div></div>
+    </div>
+    <div class="callout co-warn">⚠️ <b>같은 배경에서만 찍으면 AI는 배경을 외웁니다!</b></div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b4"><span class="bar"></span>챗봇 만들기 💬</div>
+    <div class="steps">
+      <div class="st"><div><b>목적 정의</b>: 누구의 어떤 질문에 답하는 챗봇인가 한 문장으로</div></div>
+      <div class="st"><div><b>페르소나 프롬프트 작성</b>: 역할·말투·답변 범위·모를 때 행동을 지정</div></div>
+      <div class="st"><div><b>지식 자료 준비</b>: 공개 자료만 사용 (학교 홈페이지 공지, 공개 문서). <b>내부·개인 자료 금지</b></div></div>
+      <div class="st"><div><b>대화 시나리오 10개 작성</b>: 예상 질문과 이상적인 답변을 미리 표로</div></div>
+      <div class="st"><div><b>제작·테스트</b>: 시나리오 10개 + 예상 밖 질문 10개를 던져 보고 기록</div></div>
+      <div class="st"><div><b>개선</b>: 이상한 답변이 나온 경우 프롬프트 규칙을 수정 → 재테스트</div></div>
+    </div>
+    <div class="quote">💬 <b>예시 프롬프트</b><br><br>"너는 ○○고 신입생 안내 도우미야. 말투는 친절한 반말. 학교 규정과 아래 자료 안에서만 답하고, 모르면 '선생님께 확인해 줘'라고 답해."</div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b4"><span class="bar"></span>테스트 기록표 📋 <span class="tip">= 곧 탐구 결과!</span></div>
+    <div class="callout co-info">📐 최소 20회 테스트하고 <b>정확도를 계산</b>합니다 → 정확도(%) = 맞은 횟수 ÷ 전체 횟수 × 100</div>
+    <div class="tbl-wrap" style="margin-top:14px"><table>
+      <tr><th>회차</th><th>입력(보여준 것/질문)</th><th>기대한 결과</th><th>실제 결과</th><th>정오</th></tr>
+      <tr><td><b>1</b></td><td>찌그러진 캔 (새 물건)</td><td>캔</td><td>캔 (98%)</td><td style="color:#34d399;font-weight:800">O</td></tr>
+      <tr><td><b>2</b></td><td>투명 페트병, 어두운 조명</td><td>페트병</td><td>일반쓰레기 (61%)</td><td style="color:#f87171;font-weight:800">X</td></tr>
+      <tr><td>...</td><td></td><td></td><td></td><td></td></tr>
+    </table></div>
+    <div class="callout co-warn">🔍 <b>오답 분석 요령</b>: 틀린 사례들의 공통점을 찾으세요. 원인을 추적한 문장이 보고서의 하이라이트가 됩니다.<br>ex. "어두운 조명에서 틀린다 → 학습 데이터가 전부 밝은 곳에서 촬영됨 → <b>데이터 편향</b>"</div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b4"><span class="bar"></span>진행 가이드 🗓️ <span class="tip">'오늘의 기록'은 활동 일지와 보고서에 그대로 들어갑니다</span></div>
+    <details class="acc" open>
+      <summary><span class="d-chip dc4">7/13 월</span> 목적 정의 · 설계 <span class="chev">▾</span></summary>
+      <div class="acc-body"><ol>
+        <li>갈래 선택 (인식 모델 / 챗봇)</li>
+        <li>목적 한 문장: 무엇을 인식/안내하며, 누구에게 왜 필요한가 <b>(진로와 연결!)</b></li>
+        <li>모델: 클래스 2~4개 설계 / 챗봇: 페르소나 프롬프트 초안 + 시나리오 10개</li>
+        <li>활동 계획서 작성·제출</li>
+      </ol><div class="record">📝 오늘의 기록: 목적 문장, 클래스 설계 또는 시나리오 표</div></div>
+    </details>
+    <details class="acc">
+      <summary><span class="d-chip dc4">7/14 화</span> 데이터·자료 준비 <span class="chev">▾</span></summary>
+      <div class="acc-body"><ol>
+        <li>모델: 클래스당 50장 이상 다양하게 촬영 (각도·배경·조명 바꿔 가며)</li>
+        <li>챗봇: 지식 자료 정리, 프롬프트 완성</li>
+        <li>1차 학습/제작 → 간단히 작동 확인</li>
+      </ol><div class="record">📝 오늘의 기록: 데이터 수량(클래스별 장수), 자료 출처 목록, 1차 결과 캡처</div></div>
+    </details>
+    <details class="acc">
+      <summary><span class="d-chip dc4">7/15 수</span> 테스트 · 개선 <span class="chev">▾</span></summary>
+      <div class="acc-body"><ol>
+        <li>테스트 20회 이상 실시, 기록표 작성</li>
+        <li>정확도 계산, 오답 사례의 공통점 분석 <b>(편향 찾기)</b></li>
+        <li>개선: 데이터 추가/프롬프트 수정 → 재학습 → 재테스트</li>
+        <li>개선 전후 정확도 비교, 교사 피드백</li>
+      </ol><div class="record">📝 오늘의 기록: 테스트표, 정확도(개선 전→후), 오답 원인 분석문</div></div>
+    </details>
+    <details class="acc">
+      <summary><span class="d-chip dc4">7/16 목</span> 정리 · 발표 <span class="chev">▾</span></summary>
+      <div class="acc-body"><ol>
+        <li>한계 분석: 어떤 상황에서 여전히 약한가, 실제 서비스가 되려면 무엇이 더 필요한가</li>
+        <li>활용 시나리오 정리 (누가 어디서 쓸 수 있나)</li>
+        <li>시연·발표, 개인 활동 보고서 제출</li>
+      </ol><div class="record">📝 오늘의 기록: 한계 분석문, 최종 보고서</div></div>
+    </details>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b4"><span class="bar"></span>전 과정 따라 하기 🔭 <span class="tip">ex. 재활용 분류 모델의 개선 사이클 (환경공학 진로 예시)</span></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>단계</th><th>실제로 한 일</th></tr>
+      <tr><td><b>설계 (7/13)</b></td><td>목적: 급식실 앞 분리배출 도우미. 클래스 4개(캔 / 페트병 / 종이 / 일반쓰레기)</td></tr>
+      <tr><td><b>1차 학습 (7/14)</b></td><td>클래스당 60장을 교실 책상 위에서 촬영해 학습</td></tr>
+      <tr><td><b>1차 테스트 (7/15)</b></td><td>학습에 쓰지 않은 물건 20개로 테스트 → 14개 정답, <b>정확도 70%</b></td></tr>
+      <tr><td><b>오답 분석 (7/15)</b></td><td>틀린 6개 중 4개가 '페트병 → 일반쓰레기' 오류. 공통점: 어두운 복도에서 보여준, 라벨을 뗀 투명 페트병<br>→ 원인 추정: 학습 사진이 전부 밝은 교실에서, 라벨 붙은 페트병만 촬영됨 <b>(데이터 편향)</b></td></tr>
+      <tr><td><b>개선 (7/15)</b></td><td>어두운 곳에서 찍은 라벨 없는 페트병 사진 30장 추가 → 재학습</td></tr>
+      <tr><td><b>2차 테스트 (7/16)</b></td><td>같은 방식으로 20개 → 17개 정답, <b>정확도 85%</b>. 남은 오류: 찌그러진 캔 ↔ 일반쓰레기 혼동</td></tr>
+      <tr><td><b>한계·확장 (7/16)</b></td><td>"조명과 물체의 상태에 여전히 민감하다. 실제 서비스라면 다양한 환경의 데이터 수천 장이 필요할 것이다. 후속 탐구: '오염된 재활용품' 클래스 추가"</td></tr>
+    </table></div>
+    <div class="callout co-info">💎 핵심은 <b>'정확도 70% → 85%'처럼 개선을 숫자로 증명</b>하는 것입니다.</div>
+    <p style="font-size:.9rem;color:var(--sub);margin-top:18px">⭐ <b style="color:var(--txt)">한 단계 더</b>: 어떤 클래스끼리 헷갈리는지 표로 정리하면 오답 분석이 훨씬 설득력 있어집니다.</p>
+    <div class="tbl-wrap" style="margin-top:10px"><table>
+      <tr><th>실제 정답</th><th>모델의 오답</th><th>횟수(개선 전→후)</th><th>추정 원인</th></tr>
+      <tr><td><b>페트병</b></td><td>일반쓰레기</td><td>4회 → 1회</td><td>조명·라벨 편향 (개선됨)</td></tr>
+      <tr><td><b>캔</b></td><td>일반쓰레기</td><td>2회 → 2회</td><td>찌그러진 형태의 학습 데이터 부족 (미해결)</td></tr>
+    </table></div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b4"><span class="bar"></span>주제 예시 (진로 계열별) 🎓 <span class="tip">그대로 써도 되고, 내 진로에 맞게 바꿔도 됩니다</span></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>진로 계열</th><th>주제 예시</th></tr>
+      <tr><td><b>환경</b></td><td>재활용 분리배출 분류 모델 (캔/페트/종이/일반)</td></tr>
+      <tr><td><b>의·생명·보건</b></td><td>바른 자세·구부정한 자세 인식 알림 모델 / 손 씻기 동작 단계 인식</td></tr>
+      <tr><td><b>교육·사회</b></td><td>학교생활 안내 챗봇 (신입생 대상) / 도서관 이용 안내 챗봇</td></tr>
+      <tr><td><b>심리·상담</b></td><td>진로 탐색 질문을 던져 주는 대화 봇 (상담 대체가 아닌 안내용)</td></tr>
+      <tr><td><b>공학·SW</b></td><td>소리로 악기 구분하는 모델 / 수신호 인식 모델</td></tr>
+    </table></div>
+    <div class="callout co-warn">🎯 핵심은 <b>'내 진로와 왜 연결되는지' 말할 수 있어야 한다</b>는 것!</div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b4"><span class="bar"></span>자주 하는 실수와 해결법 🚑</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>실수 😵</th><th>이렇게 하세요 ✅</th></tr>
+      <tr><td><b>학습 데이터가 적거나 비슷함</b></td><td>클래스당 50장 이상, 배경·각도·조명을 일부러 바꿔 가며 수집하세요.</td></tr>
+      <tr><td><b>테스트 없이 시연만 함</b></td><td>테스트 20회 + 정확도 계산이 이 유형의 핵심 산출물입니다.</td></tr>
+      <tr><td><b>잘 되는 것만 보여줌</b></td><td>틀린 사례와 원인 분석이 더 좋은 평가를 받습니다.</td></tr>
+      <tr><td><b>챗봇에 개인정보·내부자료 입력</b></td><td>공개 자료만 사용하세요. 친구 이름, 상담 내용 등 절대 금지.</td></tr>
+      <tr><td><b>개선 없이 1차 결과로 끝</b></td><td>'개선 전 → 후' 비교 한 세트가 탐구의 완성입니다.</td></tr>
+    </table></div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b4"><span class="bar"></span>제출 전 최종 점검 ✅ <span class="tip">클릭해서 체크해 보세요</span></div>
+    <div class="check-progress" data-for="cl4">0 / 5 완료</div>
+    <div class="checklist" id="cl4">
+      <div class="check" onclick="toggleCheck(this)"><span class="box">✓</span><span>목적 문장이 진로와 연결되어 있는가</span></div>
+      <div class="check" onclick="toggleCheck(this)"><span class="box">✓</span><span>데이터 수량 또는 지식 자료 출처를 적었는가</span></div>
+      <div class="check" onclick="toggleCheck(this)"><span class="box">✓</span><span>테스트 20회 이상 기록과 정확도 계산이 있는가</span></div>
+      <div class="check" onclick="toggleCheck(this)"><span class="box">✓</span><span>오답 원인(편향) 분석이 있는가</span></div>
+      <div class="check" onclick="toggleCheck(this)"><span class="box">✓</span><span>개선 전후 비교와 한계 분석이 있는가</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TYPE 5 ================= -->
+<div class="panel" id="panel5">
+  <div class="type-hero th5">
+    <div class="emoji">📰</div>
+    <h3><span style="color:var(--t5)">유형 5</span> AI 리서치·디지털 콘텐츠형</h3>
+    <p>도서·논문·기사·보고서를 바탕으로 쟁점과 근거를 정리하고, 탐구 결과를 카드뉴스·영상·웹 포트폴리오로 만들어 공유하는 활동</p>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b5"><span class="bar"></span>이런 사람에게 추천 🙋</div>
+    <div class="chips">
+      <span class="c">자료를 읽고 정리하고 내 관점을 세우는 것이 좋다</span>
+      <span class="c">글·디자인·영상으로 표현하는 것이 좋다</span>
+      <span class="c">인문·사회·법·언론·교육·예술 계열 진로 희망</span>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b5"><span class="bar"></span>최종 산출물 🎁</div>
+    <div class="grid g2">
+      <div class="card"><b style="color:var(--t5);font-size:.8rem;font-weight:800">필수</b>
+        <p style="font-size:.9rem;color:var(--sub);margin-top:8px">자료 요약표(자료 6개 이상), 쟁점 정리(주장-근거-반론), 콘텐츠 1개(카드뉴스·영상·웹 포트폴리오 중 택 1), 출처 목록</p></div>
+      <div class="card"><b style="color:var(--dim);font-size:.8rem;font-weight:800">선택</b>
+        <p style="font-size:.9rem;color:var(--sub);margin-top:8px">반대 입장 반박문, 정책·해결 제안</p></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b5"><span class="bar"></span>사전 준비 <span class="tip">첫날 아침까지!</span></div>
+    <div class="steps">
+      <div class="st"><div><b>구글 계정 준비</b></div></div>
+      <div class="st"><div><b>Canva(canva.com) 계정 미리 가입</b></div></div>
+      <div class="st"><div><b>NotebookLM은 만 18세 이상 계정만 사용 가능</b> — 해당되지 않으면 ChatGPT·Claude로 대체 (방법 동일)</div></div>
+      <div class="st"><div>관심 쟁점 관련 <b>기사 2~3개 미리 읽어 오면</b> 첫날이 빨라집니다</div></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b5"><span class="bar"></span>사용 도구 🧰</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>도구</th><th>접속</th><th>무엇에 쓰나</th><th>사용 팁</th></tr>
+      <tr><td><b>NotebookLM</b></td><td class="mono">notebooklm.google.com</td><td>내가 올린 자료만 근거로 요약·질문 답변</td><td>출처 표시가 자동으로 붙어 검증이 쉬움 (만 18세 이상)</td></tr>
+      <tr><td><b>ChatGPT / Claude</b></td><td class="mono">chatgpt.com / claude.ai</td><td>자료 요약, 쟁점 정리 보조, 반론 생성</td><td>요약을 받으면 반드시 원문과 대조 검증</td></tr>
+      <tr><td><b>Canva</b></td><td class="mono">canva.com</td><td>카드뉴스·발표 자료·영상 제작</td><td>'인스타그램 게시물' 템플릿이 카드뉴스에 적합</td></tr>
+      <tr><td><b>Google Sites</b></td><td class="mono">sites.google.com</td><td>웹 포트폴리오 제작</td><td>탐구 과정 전체를 페이지로 정리하기 좋음</td></tr>
+      <tr><td><b>Padlet / Notion</b></td><td class="mono">padlet.com / notion.com</td><td>자료 모음판, 정리 노트</td><td>수집한 자료를 한곳에 모아 두는 용도</td></tr>
+    </table></div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b5"><span class="bar"></span>자료 찾는 곳 🔍</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>사이트</th><th>주소</th><th>무엇을 찾나</th></tr>
+      <tr><td><b>RISS</b></td><td class="mono">riss.kr</td><td>국내 학술 논문 검색 (초록은 무료 열람)</td></tr>
+      <tr><td><b>국회도서관</b></td><td class="mono">nanet.go.kr</td><td>논문, 정책 보고서</td></tr>
+      <tr><td><b>빅카인즈</b></td><td class="mono">bigkinds.or.kr</td><td>뉴스 기사 검색·분석 (언론사별 보도 비교 가능)</td></tr>
+      <tr><td><b>국책연구기관</b></td><td class="mono">kdi.re.kr 등</td><td>경제·사회 정책 보고서</td></tr>
+      <tr><td><b>통계청·KOSIS</b></td><td class="mono">kostat.go.kr / kosis.kr</td><td>주장을 뒷받침할 통계 수치</td></tr>
+    </table></div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b5"><span class="bar"></span>탐구 질문은 '쟁점형'으로 ⚖️</div>
+    <div class="grid g2">
+      <div class="card" style="border-color:rgba(248,113,113,.3)">
+        <b style="color:#f87171;font-size:.82rem;font-weight:800">나쁜 예 ❌</b>
+        <p style="font-size:.92rem;margin-top:8px;color:var(--sub)">"인공지능이란 무엇인가"<br><span style="font-size:.82rem;color:var(--dim)">→ 백과사전 요약이 되어버림</span></p>
+      </div>
+      <div class="card" style="border-color:rgba(52,211,153,.3)">
+        <b style="color:#34d399;font-size:.82rem;font-weight:800">좋은 예 ⭕</b>
+        <p style="font-size:.92rem;margin-top:8px;color:var(--sub)">"생성형 AI로 만든 이미지의 저작권은 누구에게 있어야 하는가"<br><span style="font-size:.82rem;color:var(--dim)">→ 입장이 갈리고, 근거를 모을 수 있음</span></p>
+      </div>
+    </div>
+    <div class="callout co-info">🧪 <b>판별법</b>: 질문에 서로 다른 두 입장이 존재하면 쟁점형입니다.</div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b5"><span class="bar"></span>자료 요약표 📋 <span class="tip">자료마다 1줄씩 — AI 요약을 이용하되 원문을 직접 확인한 자료만!</span></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>자료명</th><th>출처·연도</th><th>핵심 주장</th><th>근거(데이터·사례)</th><th>내 평가</th></tr>
+      <tr><td><b>(예) 생성형 AI와 저작권 쟁점</b></td><td>○○학회지, 2025</td><td>창작 기여도에 따라 판단해야</td><td>해외 판례 3건</td><td>판례가 미국 중심이라 국내 적용은 불확실</td></tr>
+      <tr><td>...</td><td></td><td></td><td></td><td></td></tr>
+    </table></div>
+    <div class="callout co-warn">📚 <b>최소 기준: 논문·보고서 2개, 기사 3개, 도서 1권</b> (부분 발췌 가능)</div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b5"><span class="bar"></span>AI 리서치 검증 규칙 🕵️</div>
+    <div class="steps">
+      <div class="st"><div>AI가 요약한 내용은 <b>원문에서 해당 부분을 직접 찾아 확인</b>한다 (찾을 수 없으면 버린다)</div></div>
+      <div class="st"><div>AI가 알려준 통계·판례·인용은 반드시 <b>원 출처를 검색해 실존 여부를 확인</b>한다</div></div>
+      <div class="st"><div>찬성 자료만 모으지 않는다 — <b>반대 입장 자료를 최소 2개 포함</b>한다</div></div>
+    </div>
+    <div class="callout co-danger">⚠️ <b>주의: AI는 그럴듯한 가짜 출처를 만들 수 있습니다!</b></div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b5"><span class="bar"></span>콘텐츠 형식별 구성안 🎨</div>
+    <div class="grid g3">
+      <div class="card">
+        <div style="font-size:1.4rem">🃏</div>
+        <h4 style="margin:8px 0;font-weight:800;font-size:.95rem">카드뉴스 (8장)</h4>
+        <p style="font-size:.83rem;color:var(--sub)">① 표지(질문 던지기) ② 문제 제기 ③ 현황(통계·수치) ④ 입장 A와 근거 ⑤ 입장 B와 근거 ⑥ 핵심 데이터·사례 ⑦ 나의 결론과 이유 ⑧ 출처 목록</p>
+      </div>
+      <div class="card">
+        <div style="font-size:1.4rem">🎬</div>
+        <h4 style="margin:8px 0;font-weight:800;font-size:.95rem">영상 (3~5분)</h4>
+        <p style="font-size:.83rem;color:var(--sub)">도입 30초(질문) → 배경 1분 → 두 입장 정리 2분 → 나의 관점 1분 → 출처 자막. Canva 영상 템플릿 또는 발표 화면 녹화로 제작.</p>
+      </div>
+      <div class="card">
+        <div style="font-size:1.4rem">🌐</div>
+        <h4 style="margin:8px 0;font-weight:800;font-size:.95rem">웹 포트폴리오</h4>
+        <p style="font-size:.83rem;color:var(--sub)">Google Sites — 홈(질문과 요약) / 탐구 과정(자료 요약표) / 쟁점 정리 / 나의 결론 / 출처. 5개 페이지면 충분합니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b5"><span class="bar"></span>진행 가이드 🗓️ <span class="tip">'오늘의 기록'은 활동 일지와 보고서에 그대로 들어갑니다</span></div>
+    <details class="acc" open>
+      <summary><span class="d-chip dc5">7/13 월</span> 질문 확정 · 수집 계획 <span class="chev">▾</span></summary>
+      <div class="acc-body"><ol>
+        <li>쟁점형 질문 만들기 <b>(진로와 연결!)</b></li>
+        <li>자료 수집 계획: 어떤 사이트에서 어떤 검색어로 찾을지</li>
+        <li>1차 검색으로 자료 후보 6개 이상 확보 (제목·링크만이라도)</li>
+        <li>활동 계획서 작성·제출</li>
+      </ol><div class="record">📝 오늘의 기록: 질문 1개, 검색어 목록, 자료 후보 목록</div></div>
+    </details>
+    <details class="acc">
+      <summary><span class="d-chip dc5">7/14 화</span> 자료 읽기 · 요약표 작성 <span class="chev">▾</span></summary>
+      <div class="acc-body"><ol>
+        <li>자료를 읽고 요약표 작성 (논문·보고서 2, 기사 3, 도서 1 이상)</li>
+        <li>AI 요약 활용 시 원문 대조 검증 (검증 규칙 준수)</li>
+        <li>반대 입장 자료 2개 이상 포함 확인</li>
+      </ol><div class="record">📝 오늘의 기록: 자료 요약표, 검증 과정에서 버린 자료와 이유</div></div>
+    </details>
+    <details class="acc">
+      <summary><span class="d-chip dc5">7/15 수</span> 쟁점 구조화 · 콘텐츠 제작 <span class="chev">▾</span></summary>
+      <div class="acc-body"><ol>
+        <li>쟁점 정리: 입장 A(주장-근거) / 입장 B(주장-근거) / 남는 질문</li>
+        <li>나의 결론과 이유 작성 (자료를 근거로)</li>
+        <li>형식 선택(카드뉴스/영상/웹) 후 구성안대로 제작 시작</li>
+        <li>교사 피드백 받기</li>
+      </ol><div class="record">📝 오늘의 기록: 쟁점 정리표, 콘텐츠 초안, 피드백 내용</div></div>
+    </details>
+    <details class="acc">
+      <summary><span class="d-chip dc5">7/16 목</span> 완성 · 공유 <span class="chev">▾</span></summary>
+      <div class="acc-body"><ol>
+        <li>콘텐츠 완성, 출처 목록 정리 (모든 이미지·데이터 출처 포함)</li>
+        <li>공유·발표, 친구 피드백 기록</li>
+        <li>개인 활동 보고서 제출</li>
+      </ol><div class="record">📝 오늘의 기록: 최종 콘텐츠, 출처 목록, 받은 피드백</div></div>
+    </details>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b5"><span class="bar"></span>전 과정 따라 하기 🔭 <span class="tip">ex. "생성형 AI 창작물의 저작권은 누구의 것인가" (법·미디어 진로 예시)</span></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>단계</th><th>실제로 한 일</th></tr>
+      <tr><td><b>검색 설계<br>(7/13)</b></td><td>RISS에서 '생성형 인공지능 저작권', 빅카인즈에서 'AI 그림 공모전 논란' 검색 → 논문 2, 기관 보고서 1, 기사 3, 도서 1개 장(章) 확보</td></tr>
+      <tr><td><b>자료 검증<br>(7/14)</b></td><td>AI에게 논문 요약을 요청한 뒤 인용된 해외 사례를 원문에서 직접 확인. <b>AI가 말한 판례 1건은 검색해도 실체가 없어 폐기 → 이 검증 과정 자체를 보고서에 기록</b></td></tr>
+      <tr><td><b>쟁점 정리<br>(7/15)</b></td><td>아래 쟁점 정리표 작성 (주장 - 근거 - 반론까지)</td></tr>
+      <tr><td><b>콘텐츠 제작<br>(7/15~16)</b></td><td>카드뉴스 8장: 표지(질문) → 논란 사례 → 현황 통계 → 입장 A → 입장 B → 핵심 사례 → 나의 결론 → 출처</td></tr>
+    </table></div>
+    <p style="font-size:.9rem;color:var(--sub);margin-top:18px">⭐ <b style="color:var(--txt)">쟁점 정리표 (예시)</b></p>
+    <div class="tbl-wrap" style="margin-top:10px"><table>
+      <tr><th>구분</th><th>입장 A: 이용자의 권리 인정</th><th>입장 B: 인간의 창작만 보호</th></tr>
+      <tr><td><b>주장</b></td><td>프롬프트 작성·선별 과정에 인간의 창작적 기여가 있다</td><td>저작권은 인간의 사상·감정 표현에만 주어져야 한다</td></tr>
+      <tr><td><b>근거</b></td><td>수백 번의 프롬프트 수정과 결과 선별은 창작 행위 / 보호가 없으면 관련 산업 위축</td><td>미국 저작권청의 AI 생성물 등록 거부 사례 / 현행 저작권법의 '인간 창작' 요건</td></tr>
+      <tr><td><b>반론</b></td><td>기여도를 객관적으로 측정할 방법이 없다</td><td>사진기 등장 때도 같은 논쟁이 있었지만 결국 사진은 저작물로 인정됐다</td></tr>
+    </table></div>
+    <div class="quote" style="margin-top:16px">⭐ <b>나의 결론 쓰는 틀 (예시)</b><br><br>"나는 제한적으로 인정하는 입장이다. 자료 A가 보여준 ~ 근거가 설득력 있기 때문이다. 다만 B 입장의 '기여도 측정' 문제 제기는 타당하므로, 프롬프트 기록 제출을 조건으로 하는 등록 제도 같은 보완이 필요하다고 본다."<br><br>→ <b>반론을 수용한 뒤 조건부 결론</b>으로 나아가면 수준 높은 마무리가 됩니다.</div>
+    <div class="callout co-info">✒️ 출처 표기는 <b>"저자(연도), 「제목」, 출처"</b> 형식을 권장합니다.</div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b5"><span class="bar"></span>주제 예시 (진로 계열별) 🎓 <span class="tip">그대로 써도 되고, 내 진로에 맞게 바꿔도 됩니다</span></div>
+    <div class="tbl-wrap"><table>
+      <tr><th>진로 계열</th><th>주제 예시</th></tr>
+      <tr><td><b>법·사회</b></td><td>생성형 AI 창작물의 저작권은 누구의 것인가 / 촉법소년 연령 하향 쟁점</td></tr>
+      <tr><td><b>행정·경제</b></td><td>지역 소멸 대응 정책 비교 분석 / 최저임금 인상의 쟁점 정리</td></tr>
+      <tr><td><b>의·생명·윤리</b></td><td>유전자 편집 기술의 허용 범위 논쟁 / 안락사 제도화 쟁점</td></tr>
+      <tr><td><b>교육·심리</b></td><td>AI 시대 학교 평가는 어떻게 바뀌어야 하는가 / SNS와 청소년 정신건강</td></tr>
+      <tr><td><b>문화·예술</b></td><td>K-콘텐츠 산업의 지속 가능성 / AI 작곡과 예술의 경계</td></tr>
+    </table></div>
+    <div class="callout co-warn">🎯 핵심은 <b>'내 진로와 왜 연결되는지' 말할 수 있어야 한다</b>는 것!</div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b5"><span class="bar"></span>자주 하는 실수와 해결법 🚑</div>
+    <div class="tbl-wrap"><table>
+      <tr><th>실수 😵</th><th>이렇게 하세요 ✅</th></tr>
+      <tr><td><b>AI 답변을 원문 확인 없이 사용</b></td><td>AI는 없는 논문을 지어내기도 하니 출처를 직접 열어 확인한 자료만 씁니다.</td></tr>
+      <tr><td><b>요약만 있고 내 관점이 없음</b></td><td>'나의 결론과 이유'가 콘텐츠의 중심입니다. 자료 정리는 재료일 뿐입니다.</td></tr>
+      <tr><td><b>한쪽 입장 자료만 수집</b></td><td>반대 입장 자료 2개 이상은 필수입니다. 반론을 다뤄야 설득력이 생깁니다.</td></tr>
+      <tr><td><b>출처 없는 이미지 사용</b></td><td>Canva 내장 이미지나 출처 표기된 무료 이미지만 쓰고, 출처 목록에 포함하세요.</td></tr>
+      <tr><td><b>콘텐츠 꾸미기에 시간을 다 씀</b></td><td>내용(쟁점·근거·결론)이 먼저입니다. 디자인은 마지막 반나절이면 충분합니다.</td></tr>
+    </table></div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-title b5"><span class="bar"></span>제출 전 최종 점검 ✅ <span class="tip">클릭해서 체크해 보세요</span></div>
+    <div class="check-progress" data-for="cl5">0 / 5 완료</div>
+    <div class="checklist" id="cl5">
+      <div class="check" onclick="toggleCheck(this)"><span class="box">✓</span><span>질문이 쟁점형인가 (두 입장이 존재하는가)</span></div>
+      <div class="check" onclick="toggleCheck(this)"><span class="box">✓</span><span>자료 요약표에 6개 이상, 반대 입장 2개 이상 포함됐는가</span></div>
+      <div class="check" onclick="toggleCheck(this)"><span class="box">✓</span><span>AI가 알려준 출처의 실존을 확인했는가</span></div>
+      <div class="check" onclick="toggleCheck(this)"><span class="box">✓</span><span>나의 결론과 이유가 자료에 근거해 서술됐는가</span></div>
+      <div class="check" onclick="toggleCheck(this)"><span class="box">✓</span><span>모든 자료·이미지의 출처 목록이 있는가</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ report ============ -->
+<section id="report" style="margin-top:30px">
+  <span class="sec-tag">FINAL MISSION</span>
+  <h2 class="sec-title">마지막 날: 개인 활동 보고서 쓰기 🏁</h2>
+  <p class="sec-desc">어떤 유형을 선택했든 보고서 항목은 같아요. <b style="color:var(--txt)">매일 쓴 활동 일지를 아래 항목에 옮겨 담으면 끝!</b></p>
+  <div class="report-grid">
+    <div class="rep"><h4>🎯 탐구 주제와 선정 이유 <span class="star">★★★</span></h4><p>주제가 나의 진로·관심과 어떻게 연결되는지</p><span class="src">재료: 1일 차 기록</span></div>
+    <div class="rep"><h4>📚 활용한 자료와 출처</h4><p>데이터·문헌·이미지의 출처 전부</p><span class="src">재료: 매일의 출처 목록</span></div>
+    <div class="rep"><h4>🤖 활용한 AI·디지털 도구</h4><p>무슨 도구를 어떤 목적으로 썼는지, 주요 프롬프트</p><span class="src">재료: 프롬프트·도구 기록</span></div>
+    <div class="rep"><h4>🧭 활동 과정 요약</h4><p>4일간 한 일을 단계별로</p><span class="src">재료: 활동 일지 '오늘 한 일'</span></div>
+    <div class="rep"><h4>📦 결과 및 산출물 설명</h4><p>무엇을 만들었고 무엇을 알게 됐는지</p><span class="src">재료: 산출물, 그래프·캡처</span></div>
+    <div class="rep"><h4>🧗 어려움과 해결 과정</h4><p>막힌 지점, 시도한 방법, 해결 여부</p><span class="src">재료: 활동 일지 '막혔던 것'</span></div>
+    <div class="rep" style="grid-column:1/-1"><h4>🌱 알게 된 점 · 아쉬운 점 · 후속 계획</h4><p>이 탐구를 더 이어 간다면 무엇을 할지</p><span class="src">재료: 한계 분석, 피드백</span></div>
+  </div>
+  <div class="callout co-info" style="margin-top:22px">💎 <b>좋은 보고서의 기준</b>은 도구를 썼다는 사실이 아니라, <b>나의 문제의식 → 자료 해석 → 시행착오 → 개선 → 다음 계획</b>이 드러나는 보고서입니다. 모둠 활동이었다면 내가 맡은 역할과 기여를 구분해 쓰세요.</div>
+</section>
+
+</div><!-- /wrap -->
+
+<footer>
+  <b>2026학년도 1학기 학교자율과정 (수업량 유연화 주간)</b><br>
+  진로 연계 AI·데이터 기반 디지털 탐구 프로젝트 · 3학년 · 7.13(월)~7.16(목) 09:10~17:00<br>
+  <span style="opacity:.7">궁금한 점은 담당 선생님께 문의하세요 💌</span>
+</footer>
+
+<button class="top-btn" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="맨 위로">↑</button>
+
+<script>
+// ---- type tabs ----
+function setType(n, scroll){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));
+  document.getElementById('panel'+n).classList.add('show');
+  document.querySelectorAll('.tab').forEach(t=>{
+    const on = t.dataset.t==String(n);
+    t.className='tab'; if(on) t.classList.add('on'+n);
+    t.setAttribute('aria-selected', on?'true':'false');
+  });
+  if(scroll!==false){
+    const tabs=document.getElementById('typeTabs');
+    const y=tabs.getBoundingClientRect().top+window.scrollY-70;
+    window.scrollTo({top:y,behavior:'smooth'});
+  }
+}
+function goType(n){ setType(n); }
+setType(1,false);
+
+// ---- checklist (keyboard accessible) ----
+document.querySelectorAll('.check').forEach(c=>{
+  c.setAttribute('role','checkbox');
+  c.setAttribute('aria-checked','false');
+  c.setAttribute('tabindex','0');
+  c.addEventListener('keydown',e=>{
+    if(e.key===' '||e.key==='Enter'){e.preventDefault();toggleCheck(c);}
+  });
+});
+function toggleCheck(el){
+  el.setAttribute('aria-checked', el.classList.contains('done')?'false':'true');
+  el.classList.toggle('done');
+  const list=el.parentElement;
+  const total=list.querySelectorAll('.check').length;
+  const done=list.querySelectorAll('.check.done').length;
+  const prog=document.querySelector('.check-progress[data-for="'+list.id+'"]');
+  if(prog){
+    prog.innerHTML='<b>'+done+'</b> / '+total+' 완료'+(done===total?' 🎉 제출 준비 끝!':'');
+  }
+}
+
+// ---- scroll progress + top button ----
+const prog=document.getElementById('progress'), topBtn=document.getElementById('topBtn');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const pct=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+  prog.style.width=pct+'%';
+  topBtn.classList.toggle('show',h.scrollTop>600);
+},{passive:true});
+
+// ---- print: open all accordions ----
+let _accState=null;
+window.addEventListener('beforeprint',()=>{
+  _accState=[...document.querySelectorAll('details.acc')].map(d=>d.open);
+  document.querySelectorAll('details.acc').forEach(d=>d.open=true);
+});
+window.addEventListener('afterprint',()=>{
+  if(_accState) document.querySelectorAll('details.acc').forEach((d,i)=>d.open=_accState[i]);
+});
+
+// ---- D-day chip ----
+(function(){
+  const el=document.getElementById('dday');
+  const start=new Date(2026,6,13), end=new Date(2026,6,16,23,59,59);
+  const now=new Date(); const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const diff=Math.round((start-today)/86400000);
+  if(diff>0) el.textContent='7/13(월) 시작까지 D-'+diff+' ⏰';
+  else if(now<=end) el.textContent='지금은 탐구 주간! 🔥 7/13(월)~7/16(목)';
+  else el.textContent='2026. 7. 13.(월) ~ 7. 16.(목)';
+})();
+</script>
+</body>
+</html>
